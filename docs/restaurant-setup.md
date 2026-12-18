@@ -52,6 +52,8 @@ The configuration schema is at `src/data/restaurants.schema.json`. The Node test
 Import the JSON file in `src/data/restaurants/index.js` and add it to the map:
 
 ```js
+import cafeAroma from "./cafe-aroma.json";
+import royalDine from "./royal-dine.json";
 import copperKettle from "./copper-kettle.json";
 
 export const restaurants = {
