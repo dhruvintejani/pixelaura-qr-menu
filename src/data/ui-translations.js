@@ -34,6 +34,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "एक छोटी सी बात", note: "मिल-बाँटकर खाने का स्वाद और बढ़ जाता है। कृपया अपना ऑर्डर हमारी टीम को बताएं।",
       thankYou: "यहाँ आने के लिए धन्यवाद", vegetarian: "शाकाहारी", nonVegetarian: "मांसाहारी",
       viewTableQr: "टेबल QR देखें", sampleExperience: "डिजिटल मेन्यू · नमूना अनुभव",
+      emptyCategory: "इस हिस्से को नया रूप दिया जा रहा है। कृपया थोड़ी देर बाद फिर देखें।",
     },
     items: { favourite: "मेहमानों की पसंद", unavailable: "अभी उपलब्ध नहीं", status: "आज उपलब्ध नहीं" },
     qr: {
@@ -58,6 +59,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "એક નાની વાત", note: "સાથે મળીને ખાવાનો આનંદ જ અલગ છે. કૃપા કરીને તમારો ઓર્ડર અમારી ટીમને જણાવો.",
       thankYou: "અહીં આવવા બદલ આભાર", vegetarian: "શાકાહારી", nonVegetarian: "માંસાહારી",
       viewTableQr: "ટેબલ QR જુઓ", sampleExperience: "ડિજિટલ મેનૂ · નમૂનાનો અનુભવ",
+      emptyCategory: "આ વિભાગને નવી રીતે તૈયાર કરવામાં આવી રહ્યો છે. કૃપા કરીને ફરી તપાસો.",
     },
     items: { favourite: "મહેમાનોની પસંદ", unavailable: "હાલમાં ઉપલબ્ધ નથી", status: "આજે ઉપલબ્ધ નથી" },
     qr: {
@@ -82,6 +84,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "एक छोटीशी सूचना", note: "एकत्र खाण्याची मजा काही औरच. कृपया तुमची ऑर्डर आमच्या टीमला सांगा.",
       thankYou: "भेट दिल्याबद्दल धन्यवाद", vegetarian: "शाकाहारी", nonVegetarian: "मांसाहारी",
       viewTableQr: "टेबल QR पाहा", sampleExperience: "डिजिटल मेन्यू · नमुना अनुभव",
+      emptyCategory: "हा विभाग नव्याने तयार केला जात आहे. कृपया थोड्या वेळाने पुन्हा पाहा.",
     },
     items: { favourite: "पाहुण्यांची पसंती", unavailable: "सध्या उपलब्ध नाही", status: "आज उपलब्ध नाही" },
     qr: {
@@ -106,6 +109,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "ஒரு சிறிய குறிப்பு", note: "பகிர்ந்து உண்ணும் போது சுவை கூடும். உங்கள் ஆர்டரை எங்கள் குழுவிடம் தெரிவிக்கவும்.",
       thankYou: "வருகைக்கு நன்றி", vegetarian: "சைவம்", nonVegetarian: "அசைவம்",
       viewTableQr: "மேசை QR-ஐப் பாருங்கள்", sampleExperience: "டிஜிட்டல் மெனு · மாதிரி அனுபவம்",
+      emptyCategory: "இந்தப் பகுதி புதுப்பிக்கப்படுகிறது. சிறிது நேரம் கழித்து மீண்டும் பார்க்கவும்.",
     },
     items: { favourite: "விருந்தினர்களின் விருப்பம்", unavailable: "தற்போது கிடைக்கவில்லை", status: "இன்று கிடைக்காது" },
     qr: {
@@ -130,6 +134,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "చిన్న గమనిక", note: "కలిసి పంచుకుని తింటే రుచి మరింత పెరుగుతుంది. మీ ఆర్డర్‌ను మా బృందానికి తెలియజేయండి.",
       thankYou: "వచ్చినందుకు ధన్యవాదాలు", vegetarian: "శాకాహారం", nonVegetarian: "మాంసాహారం",
       viewTableQr: "టేబుల్ QR చూడండి", sampleExperience: "డిజిటల్ మెనూ · నమూనా అనుభవం",
+      emptyCategory: "ఈ విభాగం నవీకరించబడుతోంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ చూడండి.",
     },
     items: { favourite: "అతిథుల ఇష్టం", unavailable: "ప్రస్తుతం అందుబాటులో లేదు", status: "ఈరోజు అందుబాటులో లేదు" },
     qr: {
@@ -154,6 +159,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "ಒಂದು ಸಣ್ಣ ಸೂಚನೆ", note: "ಹಂಚಿಕೊಂಡು ತಿಂದಾಗ ರುಚಿ ಇನ್ನಷ್ಟು ಹೆಚ್ಚುತ್ತದೆ. ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ನಮ್ಮ ತಂಡಕ್ಕೆ ತಿಳಿಸಿ.",
       thankYou: "ಭೇಟಿ ನೀಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು", vegetarian: "ಸಸ್ಯಾಹಾರಿ", nonVegetarian: "ಮಾಂಸಾಹಾರಿ",
       viewTableQr: "ಟೇಬಲ್ QR ವೀಕ್ಷಿಸಿ", sampleExperience: "ಡಿಜಿಟಲ್ ಮೆನು · ಮಾದರಿ ಅನುಭವ",
+      emptyCategory: "ಈ ವಿಭಾಗವನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ನೋಡಿ.",
     },
     items: { favourite: "ಅತಿಥಿಗಳ ಮೆಚ್ಚುಗೆ", unavailable: "ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ", status: "ಇಂದು ಲಭ್ಯವಿಲ್ಲ" },
     qr: {
@@ -178,6 +184,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "ഒരു ചെറിയ കുറിപ്പ്", note: "പങ്കുവെച്ച് കഴിക്കുമ്പോൾ രുചി കൂടും. നിങ്ങളുടെ ഓർഡർ ഞങ്ങളുടെ ടീമിനെ അറിയിക്കുക.",
       thankYou: "സന്ദർശിച്ചതിന് നന്ദി", vegetarian: "സസ്യാഹാരം", nonVegetarian: "മാംസാഹാരം",
       viewTableQr: "ടേബിൾ QR കാണുക", sampleExperience: "ഡിജിറ്റൽ മെനു · മാതൃകാ അനുഭവം",
+      emptyCategory: "ഈ വിഭാഗം പുതുക്കുകയാണ്. കുറച്ച് സമയം കഴിഞ്ഞ് വീണ്ടും നോക്കുക.",
     },
     items: { favourite: "അതിഥികളുടെ ഇഷ്ടം", unavailable: "ഇപ്പോൾ ലഭ്യമല്ല", status: "ഇന്ന് ലഭ്യമല്ല" },
     qr: {
@@ -202,6 +209,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "একটি ছোট্ট কথা", note: "একসঙ্গে ভাগ করে খেলে স্বাদ আরও বেড়ে যায়। আপনার অর্ডার আমাদের দলকে জানান।",
       thankYou: "আসার জন্য ধন্যবাদ", vegetarian: "নিরামিষ", nonVegetarian: "আমিষ",
       viewTableQr: "টেবিল QR দেখুন", sampleExperience: "ডিজিটাল মেনু · নমুনা অভিজ্ঞতা",
+      emptyCategory: "এই বিভাগটি আপডেট করা হচ্ছে। অনুগ্রহ করে কিছুক্ষণ পরে আবার দেখুন।",
     },
     items: { favourite: "অতিথিদের পছন্দ", unavailable: "এই মুহূর্তে পাওয়া যাচ্ছে না", status: "আজ পাওয়া যাবে না" },
     qr: {
@@ -226,6 +234,7 @@ export const UI_TRANSLATIONS = {
       noteOverline: "ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਗੱਲ", note: "ਮਿਲ ਬੈਠ ਕੇ ਖਾਣ ਦਾ ਸੁਆਦ ਹੀ ਵੱਖਰਾ ਹੁੰਦਾ ਹੈ। ਆਪਣਾ ਆਰਡਰ ਸਾਡੀ ਟੀਮ ਨੂੰ ਦੱਸੋ।",
       thankYou: "ਆਉਣ ਲਈ ਧੰਨਵਾਦ", vegetarian: "ਸ਼ਾਕਾਹਾਰੀ", nonVegetarian: "ਮਾਸਾਹਾਰੀ",
       viewTableQr: "ਟੇਬਲ QR ਵੇਖੋ", sampleExperience: "ਡਿਜ਼ਿਟਲ ਮੇਨੂ · ਨਮੂਨਾ ਤਜਰਬਾ",
+      emptyCategory: "ਇਸ ਭਾਗ ਨੂੰ ਨਵਾਂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਮੁੜ ਵੇਖੋ।",
     },
     items: { favourite: "ਮਹਿਮਾਨਾਂ ਦੀ ਪਸੰਦ", unavailable: "ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ", status: "ਅੱਜ ਉਪਲਬਧ ਨਹੀਂ" },
     qr: {
