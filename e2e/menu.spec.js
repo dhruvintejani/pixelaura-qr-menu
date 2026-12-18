@@ -20,16 +20,15 @@ for (const viewport of viewports) {
     const responsiveImage = page.locator(".menu-item__photo img").first();
     await expect(responsiveImage).toHaveAttribute("srcset", /320w/);
     await expect(responsiveImage).toHaveAttribute("sizes", /112px/);
-    await expect(page.getByRole("heading", { name: /મેનૂ જુઓ/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "All dishes", exact: true })).toHaveAttribute("aria-current", "true");
 
     const hasHorizontalOverflow = await page.evaluate(() => (
       document.documentElement.scrollWidth > window.innerWidth ||
       document.body.scrollWidth > window.innerWidth
     ));
     expect(hasHorizontalOverflow).toBe(false);
-
-    await page.getByRole("button", { name: "English" }).click();
-    await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
 
     const sandwiches = page.getByRole("button", { name: /Sandwiches/ });
     await sandwiches.click();
