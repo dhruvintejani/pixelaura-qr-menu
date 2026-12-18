@@ -9,7 +9,7 @@ export default function ShowcasePage() {
   return (
     <main className="showcase-page">
       <nav className="showcase-nav">
-        <Link href="/" className="showcase-brand" aria-label="PixelAura Menu home">
+        <Link to="/" className="showcase-brand" aria-label="PixelAura Menu home">
           <span className="showcase-brand__symbol">P<span>.</span></span>
           <span>PIXELAURA <b>MENU</b></span>
         </Link>
@@ -42,7 +42,7 @@ export default function ShowcasePage() {
         </div>
         <div className="sample-grid">
           {samples.map((restaurant, index) => (
-            <Link href={`/${restaurant.slug}`} className={`sample-card sample-card--${restaurant.theme}`} key={restaurant.slug}>
+            <Link to={`/${restaurant.slug}`} className={`sample-card sample-card--${restaurant.theme}`} key={restaurant.slug}>
               <div className="sample-card__image">
                 <FoodImage src={restaurant.coverImage} alt={restaurant.name} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) 42vw, 620px" />
                 <span className="sample-card__number">0{index + 1}</span>
