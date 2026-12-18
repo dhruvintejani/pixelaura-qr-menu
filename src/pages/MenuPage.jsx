@@ -148,6 +148,7 @@ export default function MenuPage({ restaurant }) {
         onCategoryClick={scrollToCategory}
         onQrClick={openQr}
         labels={copy.navigation}
+        allLabel={copy.menu.allDishes}
       />
 
       <div className="menu-content content-width">
