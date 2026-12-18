@@ -12,6 +12,7 @@ for (const viewport of viewports) {
     await page.goto("/cafe-aroma");
 
     await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Café Aroma logo" })).toBeVisible();
     await expect(page.getByRole("heading", { name: /મેનૂ જુઓ/ })).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(() => (
@@ -98,4 +99,16 @@ test("table-card QR is generated as a separate downloadable PNG", async ({ page 
   await dialog.getByRole("button", { name: "टेबल कार्ड PNG" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("royal-dine-qr-table-card.png");
+});
+
+test("unavailable menu items are clearly marked without removing their prices", async ({ page }) => {
+  await page.goto("/cafe-aroma");
+  await page.getByRole("button", { name: "English" }).click();
+
+  const item = page.locator("article.menu-item").filter({
+    has: page.getByRole("heading", { name: "Almond butter croissant" }),
+  });
+  await expect(item).toBeVisible();
+  await expect(item.getByText("Currently unavailable")).toBeVisible();
+  await expect(item.locator(".menu-item__price")).toContainText("₹185");
 });
