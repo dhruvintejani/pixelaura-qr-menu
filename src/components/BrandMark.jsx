@@ -6,11 +6,11 @@ export default function BrandMark({ restaurant, compact = false }) {
 
   if (restaurant.logoImage && !imageFailed) {
     return (
-      <span className={className} role="img" aria-label={`${restaurant.name} logo`}>
+      <span className={className}>
         <img
           className="brand-mark__image"
           src={restaurant.logoImage}
-          alt=""
+          alt={`${restaurant.name} logo`}
           loading={compact ? "lazy" : "eager"}
           onError={() => setImageFailed(true)}
         />
