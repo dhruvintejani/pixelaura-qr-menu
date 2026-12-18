@@ -166,9 +166,9 @@ test("dietary filters combine with search on a mixed menu", async ({ page }) => 
   await page.getByRole("button", { name: "English" }).click();
 
   const filter = page.getByRole("group", { name: "Dietary filter" });
-  const all = filter.getByRole("button", { name: "All dishes" });
-  const veg = filter.getByRole("button", { name: "Vegetarian" });
-  const nonVeg = filter.getByRole("button", { name: "Non-vegetarian" });
+  const all = filter.getByRole("button", { name: "All dishes", exact: true });
+  const veg = filter.getByRole("button", { name: "Vegetarian", exact: true });
+  const nonVeg = filter.getByRole("button", { name: "Non-vegetarian", exact: true });
   await expect(all).toHaveAttribute("aria-pressed", "true");
 
   await veg.click();
