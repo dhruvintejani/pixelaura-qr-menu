@@ -1,20 +1,14 @@
 import { Award, Clock3 } from "lucide-react";
 import FoodImage from "./FoodImage";
+import { getUiTranslations } from "../data/ui-translations";
 
-const itemLabels = {
-  en: { favourite: "Guest favourite", unavailable: "Currently unavailable", status: "Not available today" },
-  hi: { favourite: "मेहमानों की पसंद", unavailable: "अभी उपलब्ध नहीं", status: "आज उपलब्ध नहीं" },
-  gu: { favourite: "મહેમાનોની પસંદ", unavailable: "હાલમાં ઉપલબ્ધ નથી", status: "આજે ઉપલબ્ધ નથી" },
-  mr: { favourite: "पाहुण्यांची पसंती", unavailable: "सध्या उपलब्ध नाही", status: "आज उपलब्ध नाही" },
-};
-
-function DietaryMark({ type }) {
+function DietaryMark({ type, label }) {
   const vegetarian = type === "veg";
   return (
     <span
       className={`dietary-mark ${vegetarian ? "dietary-mark--veg" : "dietary-mark--nonveg"}`}
-      title={vegetarian ? "Vegetarian" : "Non-vegetarian"}
-      aria-label={vegetarian ? "Vegetarian" : "Non-vegetarian"}
+      title={vegetarian ? label.vegetarian : label.nonVegetarian}
+      aria-label={vegetarian ? label.vegetarian : label.nonVegetarian}
     >
       <span />
     </span>
@@ -23,13 +17,14 @@ function DietaryMark({ type }) {
 
 export default function MenuItemCard({ item, language }) {
   const unavailable = item.available === false;
-  const labels = itemLabels[language] || itemLabels.en;
+  const copy = getUiTranslations(language);
+  const labels = copy.items;
   const price = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(item.price);
   return (
     <article className={`menu-item ${unavailable ? "menu-item--unavailable" : ""}`}>
       <div className="menu-item__copy">
         <div className="menu-item__badges">
-          <DietaryMark type={item.type} />
+          <DietaryMark type={item.type} label={copy.menu} />
           {item.bestseller && <span className="bestseller-badge"><Award size={12} /> {labels.favourite}</span>}
           {unavailable && <span className="unavailable-badge"><Clock3 size={12} /> {labels.unavailable}</span>}
         </div>
