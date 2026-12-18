@@ -423,3 +423,31 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Mobile-first menu refinements */
+@media (max-width: 640px) {
+  .menu-hero { min-height: clamp(270px, 42svh, 330px); }
+  .menu-hero__content { padding-top: 14px; padding-bottom: 13px; }
+  .menu-hero__main { margin-top: 25px; padding-bottom: 12px; }
+  .menu-hero__main h1 { margin: 9px 0 7px; font-size: clamp(42px, 12vw, 58px); }
+  .menu-hero__details { gap: 8px; margin-top: 12px; font-size: 8px; }
+  .menu-hero__bottom { padding-top: 10px; }
+  .menu-navigation__top { min-height: 49px; }
+  .category-strip__inner { min-height: 43px; padding-inline: 12px; }
+  .category-pill { min-height: 34px; padding-inline: 12px; }
+  .category-pill--all { position: sticky; left: 0; z-index: 2; background: #f9f8f3; border-color: rgba(48,60,47,.12); box-shadow: 5px 0 9px rgba(30,38,30,.05); }
+  .category-pill--all.is-active { background: var(--accent); border-color: var(--accent); }
+  .menu-content { width: calc(100% - 30px); padding-top: 23px; padding-bottom: 48px; }
+  .menu-intro { gap: 6px; padding-bottom: 13px; }
+  .menu-intro h2 { font-size: 34px; }
+  .menu-intro__aside { display: none; }
+  .menu-search { margin-top: 12px; }
+  .menu-category { padding-top: 22px; scroll-margin-top: 112px; }
+  .menu-category__heading { gap: 5px; margin-bottom: 10px; }
+  .menu-category__title h2 { font-size: 25px; }
+  .menu-category__heading > p { display: none; }
+  .menu-item-grid { gap: 8px; }
+  .menu-item { min-height: 124px; }
+  .menu-item__photo { flex-basis: 104px; width: 104px; min-height: 102px; }
+}
