@@ -26,7 +26,7 @@ The supplied samples use Unsplash URLs to keep the starter repository light. Rep
 
 ## 2. Create the JSON configuration
 
-Copy `src/data/restaurants/cafe-aroma.json` or `royal-dine.json` to a new file such as `src/data/restaurants/copper-kettle.json`.
+Copy `src/data/restaurants/cafe-aroma.json`, `royal-dine.json` or `malar-tiffin-house.json` to a new file such as `src/data/restaurants/copper-kettle.json`.
 
 Update these top-level fields:
 
@@ -37,7 +37,7 @@ Update these top-level fields:
 | `city`, `address`, `email` | Customer-facing location and contact details |
 | `logoText` | Short monogram fallback |
 | `logoImage` | Root-relative SVG path under `/brand/` |
-| `theme` | `cafe` or `royal` design theme |
+| `theme` | `cafe`, `royal` or `tiffin` design theme |
 | `sampleLabel` | Optional label for sample/demo menus; omit for a restaurant customer menu |
 | `regionalLanguage` | One of `gu`, `mr`, `ta`, `te`, `kn`, `ml`, `bn`, `pa` |
 | `languages` | Exactly `en`, `hi`, and the chosen regional language |
@@ -55,11 +55,13 @@ Import the JSON file in `src/data/restaurants/index.js` and add it to the map:
 ```js
 import cafeAroma from "./cafe-aroma.json";
 import royalDine from "./royal-dine.json";
+import malarTiffinHouse from "./malar-tiffin-house.json";
 import copperKettle from "./copper-kettle.json";
 
 export const restaurants = {
   [cafeAroma.slug]: cafeAroma,
   [royalDine.slug]: royalDine,
+  [malarTiffinHouse.slug]: malarTiffinHouse,
   [copperKettle.slug]: copperKettle,
 };
 ```

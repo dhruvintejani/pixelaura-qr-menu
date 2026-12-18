@@ -6,6 +6,7 @@ A reusable, mobile-first multilingual QR digital menu built with React, Vite and
 
 - `/cafe-aroma` — café menu in English, Hindi and Gujarati, with 20 sample dishes.
 - `/royal-dine` — restaurant menu in English, Hindi and Marathi, with 21 sample dishes.
+- `/malar-tiffin-house` — South Indian tiffin menu in English, Hindi and Tamil, with 21 sample dishes.
 - `/` — sample menu selector.
 
 Each sample is explicitly labelled as a sample restaurant. The contact addresses use the reserved `.example` domain.
@@ -26,7 +27,7 @@ npm run preview
 
 ## Add a restaurant
 
-Follow [the restaurant setup guide](docs/restaurant-setup.md). The JSON configuration contract is documented in `src/data/restaurants.schema.json`. A restaurant needs a unique slug, a brand SVG, a cover image, three language codes, translated categories and translated menu items. Each JSON file is registered in `src/data/restaurants/index.js`; the route is generated from its slug. No separate page or backend is needed.
+Follow [the restaurant setup guide](docs/restaurant-setup.md). The JSON configuration contract is documented in `src/data/restaurants.schema.json`. A restaurant needs a unique slug, a brand SVG, a cover image, three language codes, translated categories and translated menu items. The sample collection demonstrates café, royal dining and South Indian tiffin themes. Each JSON file is registered in `src/data/restaurants/index.js`; the route is generated from its slug. No separate page or backend is needed.
 
 ## QR codes
 
