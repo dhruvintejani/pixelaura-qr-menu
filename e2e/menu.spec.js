@@ -1,0 +1,66 @@
+import { test, expect } from "@playwright/test";
+
+const viewports = [
+  { label: "mobile", width: 390, height: 844 },
+  { label: "tablet", width: 768, height: 1024 },
+  { label: "desktop", width: 1440, height: 960 },
+];
+
+for (const viewport of viewports) {
+  test(`Café Aroma is responsive at ${viewport.label} width`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/cafe-aroma");
+
+    await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /મેનૂ જુઓ/ })).toBeVisible();
+
+    const hasHorizontalOverflow = await page.evaluate(() => (
+      document.documentElement.scrollWidth > window.innerWidth ||
+      document.body.scrollWidth > window.innerWidth
+    ));
+    expect(hasHorizontalOverflow).toBe(false);
+
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
+
+    const sandwiches = page.getByRole("button", { name: /Sandwiches/ });
+    await sandwiches.click();
+    await expect(sandwiches).toHaveAttribute("aria-current", "true");
+    await expect(page.locator("#menu-sandwiches")).toBeVisible();
+
+    await page.getByRole("button", { name: "हिन्दी" }).click();
+    await expect(page.getByRole("heading", { name: "पेस्टो पनीर मेल्ट" })).toBeVisible();
+  });
+}
+
+test("Royal Dine loads its own branding and Marathi menu content", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/royal-dine");
+
+  await expect(page.getByRole("heading", { name: "Royal Dine", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /मेन्यू पाहा/ })).toBeVisible();
+
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paneer lababdar" })).toBeVisible();
+
+  const hasHorizontalOverflow = await page.evaluate(() => (
+    document.documentElement.scrollWidth > window.innerWidth ||
+    document.body.scrollWidth > window.innerWidth
+  ));
+  expect(hasHorizontalOverflow).toBe(false);
+});
+
+test("restaurant QR opens, renders and downloads as a PNG", async ({ page }) => {
+  await page.goto("/cafe-aroma");
+  await page.getByRole("button", { name: /Table QR/ }).click();
+
+  const dialog = page.getByRole("dialog", { name: "Your menu QR" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("img")).toHaveAttribute("src", /^data:image\/png/);
+
+  const downloadPromise = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Download QR PNG" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("cafe-aroma-menu-qr.png");
+});
