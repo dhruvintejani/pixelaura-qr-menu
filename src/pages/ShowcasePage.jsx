@@ -2,17 +2,17 @@ import { ArrowUpRight, Coffee, Sparkles } from "lucide-react";
 import { restaurants } from "../data/restaurants";
 import BrandMark from "../components/BrandMark";
 import FoodImage from "../components/FoodImage";
-import { RouteLink } from "../routing";
+import { Link } from "react-router-dom";
 
 export default function ShowcasePage() {
   const samples = Object.values(restaurants);
   return (
     <main className="showcase-page">
       <nav className="showcase-nav">
-        <RouteLink href="/" className="showcase-brand" aria-label="PixelAura Menu home">
+        <Link href="/" className="showcase-brand" aria-label="PixelAura Menu home">
           <span className="showcase-brand__symbol">P<span>.</span></span>
           <span>PIXELAURA <b>MENU</b></span>
-        </RouteLink>
+        </Link>
         <span className="showcase-nav__note"><Sparkles size={14} /> A more considered way to browse</span>
       </nav>
 
@@ -42,7 +42,7 @@ export default function ShowcasePage() {
         </div>
         <div className="sample-grid">
           {samples.map((restaurant, index) => (
-            <RouteLink href={`/${restaurant.slug}`} className={`sample-card sample-card--${restaurant.theme}`} key={restaurant.slug}>
+            <Link href={`/${restaurant.slug}`} className={`sample-card sample-card--${restaurant.theme}`} key={restaurant.slug}>
               <div className="sample-card__image">
                 <FoodImage src={restaurant.coverImage} alt={restaurant.name} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) 42vw, 620px" />
                 <span className="sample-card__number">0{index + 1}</span>
@@ -56,7 +56,7 @@ export default function ShowcasePage() {
                 <p>{restaurant.tagline}</p>
                 <div className="sample-card__meta"><span>{restaurant.items.length} dishes · {restaurant.languages.map((lang) => restaurant.languageNames[lang]).join(" · ")}</span><span>Explore menu <ArrowUpRight size={13} /></span></div>
               </div>
-            </RouteLink>
+            </Link>
           ))}
         </div>
       </section>

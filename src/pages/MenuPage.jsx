@@ -5,7 +5,7 @@ import CategoryNavigation from "../components/CategoryNavigation";
 import MenuItemCard from "../components/MenuItemCard";
 import QrModal from "../components/QrModal";
 import { getUiTranslations } from "../data/ui-translations";
-import { RouteLink } from "../routing";
+import { Link } from "react-router-dom";
 
 const THEME_COLORS = { cafe: "#f7f5ef", royal: "#f4f0e7", tiffin: "#f5f2e8" };
 const normalizeSearchText = (value) => String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
@@ -112,7 +112,7 @@ export default function MenuPage({ restaurant }) {
 
   return (
     <main className={`menu-app theme-${restaurant.theme}`}>
-      <RouteLink className="back-to-samples" href="/"><ArrowLeft size={15} /> {copy.navigation.back}</RouteLink>
+      <Link className="back-to-samples" href="/"><ArrowLeft size={15} /> {copy.navigation.back}</Link>
       <header className="menu-hero">
         <img className="menu-hero__image" src={restaurant.coverImage} alt="" fetchPriority="high" onError={(event) => { event.currentTarget.style.display = "none"; }} />
         <div className="menu-hero__veil" />
