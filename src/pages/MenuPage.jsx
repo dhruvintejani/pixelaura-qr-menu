@@ -70,7 +70,7 @@ export default function MenuPage({ restaurant }) {
         <div className="menu-hero__content content-width">
           <div className="menu-hero__topline">
             <div className="menu-hero__identity"><BrandMark restaurant /><span>TABLE MENU</span></div>
-            <span className="sample-pill">{restaurant.sampleLabel || "Sample menu"}</span>
+            {restaurant.sampleLabel && <span className="sample-pill">{restaurant.sampleLabel}</span>}
           </div>
           <div className="menu-hero__main">
             <span className="menu-hero__eyebrow">{restaurant.descriptor}</span>
@@ -162,7 +162,7 @@ export default function MenuPage({ restaurant }) {
             {restaurant.email && <a href={`mailto:${restaurant.email}`}><AtSign size={15} />{restaurant.email}</a>}
             <button type="button" onClick={openQr}><QrCode size={15} />{copy.menu.viewTableQr}</button>
           </div>
-          <div className="menu-footer__bottom"><span>{copy.menu.sampleExperience}</span><span>Crafted by <b>PixelAura Technologies</b></span></div>
+          <div className="menu-footer__bottom"><span>{restaurant.sampleLabel ? copy.menu.sampleExperience : copy.menu.digital}</span><span>Crafted by <b>PixelAura Technologies</b></span></div>
         </div>
       </footer>
 
