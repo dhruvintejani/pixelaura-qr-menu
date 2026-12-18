@@ -3,7 +3,7 @@ import { ArrowDown } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function CategoryNavigation({
-  categories, language, languages, languageNames, onLanguageChange, activeCategory, onCategoryClick, onQrClick,
+  categories, language, languages, languageNames, onLanguageChange, activeCategory, onCategoryClick, onQrClick, labels,
 }) {
   const trackRef = useRef(null);
 
@@ -24,13 +24,14 @@ export default function CategoryNavigation({
           names={languageNames}
           value={language}
           onChange={onLanguageChange}
+          labels={labels}
         />
         <button type="button" className="qr-trigger" onClick={onQrClick}>
-          <span className="qr-trigger__icon"><span /><span /><span /><span /></span>
-          <span>Table QR</span>
+          <span className="qr-trigger__icon" aria-hidden="true"><span /><span /><span /><span /></span>
+          <span>{labels.tableQr}</span>
         </button>
       </div>
-      <div className="category-strip">
+      <nav className="category-strip" aria-label={labels.categories}>
         <div className="category-strip__inner content-width" ref={trackRef}>
           {categories.map((category, index) => (
             <button
@@ -42,11 +43,11 @@ export default function CategoryNavigation({
             >
               <span className="category-pill__index">{String(index + 1).padStart(2, "0")}</span>
               <span>{category.name[language] || category.name.en}</span>
-              <ArrowDown className="category-pill__arrow" size={13} />
+              <ArrowDown className="category-pill__arrow" size={13} aria-hidden="true" />
             </button>
           ))}
         </div>
-      </div>
+      </nav>
     </div>
   );
 }
