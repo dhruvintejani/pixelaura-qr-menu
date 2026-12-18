@@ -11,7 +11,7 @@ export default function BrandMark({ restaurant, compact = false }) {
           className="brand-mark__image"
           src={restaurant.logoImage}
           alt=""
-          loading="lazy"
+          loading={compact ? "lazy" : "eager"}
           onError={() => setImageFailed(true)}
         />
       </span>
