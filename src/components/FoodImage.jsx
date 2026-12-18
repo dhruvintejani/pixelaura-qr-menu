@@ -1,15 +1,34 @@
 import { ImageOff, UtensilsCrossed } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-export default function FoodImage({ src, alt, className = "" }) {
+function buildUnsplashSrcSet(src) {
+  try {
+    const original = new URL(src);
+    if (!original.hostname.endsWith("images.unsplash.com")) return undefined;
+    return [320, 480, 640, 960]
+      .map((width) => {
+        const candidate = new URL(original);
+        candidate.searchParams.set("w", String(width));
+        return `${candidate.toString()} ${width}w`;
+      })
+      .join(", ");
+  } catch {
+    return undefined;
+  }
+}
+
+export default function FoodImage({ src, alt, className = "", sizes = "(max-width: 640px) 112px, 130px" }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const srcSet = useMemo(() => (src ? buildUnsplashSrcSet(src) : undefined), [src]);
 
   return (
     <div className={`food-image ${loaded ? "is-loaded" : ""} ${failed ? "is-failed" : ""} ${className}`}>
       {!failed && src ? (
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? sizes : undefined}
           alt={alt}
           loading="lazy"
           decoding="async"
