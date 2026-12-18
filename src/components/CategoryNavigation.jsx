@@ -33,6 +33,14 @@ export default function CategoryNavigation({
       </div>
       <nav className="category-strip" aria-label={labels.categories}>
         <div className="category-strip__inner content-width" ref={trackRef}>
+          <button
+            type="button"
+            className={`category-pill category-pill--all ${activeCategory === "all" ? "is-active" : ""}`}
+            onClick={() => onCategoryClick("all")}
+            aria-current={activeCategory === "all" ? "true" : undefined}
+          >
+            <span>{allLabel}</span>
+          </button>
           {categories.map((category, index) => (
             <button
               type="button"
