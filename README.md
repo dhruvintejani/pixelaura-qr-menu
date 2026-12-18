@@ -30,7 +30,7 @@ Follow [the restaurant setup guide](docs/restaurant-setup.md). The JSON configur
 
 ## QR codes
 
-The menu QR is generated in the browser from the current origin plus the restaurant slug. Download options include a standalone QR PNG and a print-ready table-card PNG, plus a browser print layout. Keep the slug and public site origin stable after printing QR cards.
+The menu QR is generated in the browser from the current origin plus the restaurant slug. Download options include a standalone QR PNG and a 1080 × 1620 (4:6) branded table-card PNG, plus a browser print layout sized for 4 × 6 inch cards. Keep the slug and public site origin stable after printing QR cards.
 
 ## Scope
 
