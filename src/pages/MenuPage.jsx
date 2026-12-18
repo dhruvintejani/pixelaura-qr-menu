@@ -4,37 +4,7 @@ import BrandMark from "../components/BrandMark";
 import CategoryNavigation from "../components/CategoryNavigation";
 import MenuItemCard from "../components/MenuItemCard";
 import QrModal from "../components/QrModal";
-
-const menuCopy = {
-  en: {
-    menuOverline: "MADE FRESH, JUST FOR YOU", explore: "Explore the menu",
-    instruction: "Take your time, find your favourite. Please share your order with your server.",
-    categoryOverline: "FROM OUR KITCHEN", littleSomething: "A LITTLE SOMETHING",
-    noteOverline: "A SMALL NOTE", note: "Everything tastes better when shared. Please let our team know your order.",
-    thankYou: "THANK YOU FOR BEING HERE", vegetarian: "Vegetarian", nonVegetarian: "Non-vegetarian",
-  },
-  hi: {
-    menuOverline: "आपके लिए ताज़ा तैयार", explore: "मेन्यू देखें",
-    instruction: "आराम से चुनें और अपना पसंदीदा व्यंजन वेटर को बताएं।",
-    categoryOverline: "हमारी रसोई से", littleSomething: "कुछ खास",
-    noteOverline: "एक छोटी सी बात", note: "मिल-बाँटकर खाने का स्वाद और बढ़ जाता है। कृपया अपना ऑर्डर हमारी टीम को बताएं।",
-    thankYou: "यहाँ आने के लिए धन्यवाद", vegetarian: "शाकाहारी", nonVegetarian: "मांसाहारी",
-  },
-  gu: {
-    menuOverline: "તમારા માટે તાજું તૈયાર", explore: "મેનૂ જુઓ",
-    instruction: "આરામથી પસંદ કરો અને તમારો ઓર્ડર વેઇટરને જણાવો.",
-    categoryOverline: "અમારા રસોડામાંથી", littleSomething: "કંઈક ખાસ",
-    noteOverline: "એક નાની વાત", note: "સાથે મળીને ખાવાનો આનંદ જ અલગ છે. કૃપા કરીને તમારો ઓર્ડર અમારી ટીમને જણાવો.",
-    thankYou: "અહીં આવવા બદલ આભાર", vegetarian: "શાકાહારી", nonVegetarian: "માંસાહારી",
-  },
-  mr: {
-    menuOverline: "तुमच्यासाठी ताजे तयार", explore: "मेन्यू पाहा",
-    instruction: "निवांतपणे निवडा आणि तुमची ऑर्डर वेटरला सांगा.",
-    categoryOverline: "आमच्या स्वयंपाकघरातून", littleSomething: "काहीतरी खास",
-    noteOverline: "एक छोटीशी सूचना", note: "एकत्र खाण्याची मजा काही औरच. कृपया तुमची ऑर्डर आमच्या टीमला सांगा.",
-    thankYou: "भेट दिल्याबद्दल धन्यवाद", vegetarian: "शाकाहारी", nonVegetarian: "मांसाहारी",
-  },
-};
+import { getUiTranslations } from "../data/ui-translations";
 
 export default function MenuPage({ restaurant }) {
   const initialLanguage = restaurant.languages.includes(restaurant.regionalLanguage)
@@ -43,7 +13,7 @@ export default function MenuPage({ restaurant }) {
   const [language, setLanguage] = useState(initialLanguage);
   const [activeCategory, setActiveCategory] = useState(restaurant.categories[0]?.id ?? "");
   const [qrOpen, setQrOpen] = useState(false);
-  const copy = menuCopy[language] || menuCopy.en;
+  const copy = getUiTranslations(language);
 
   const itemGroups = useMemo(() => {
     return restaurant.categories.reduce((groups, category) => {
@@ -88,10 +58,12 @@ export default function MenuPage({ restaurant }) {
       block: "start",
     });
   }, []);
+  const openQr = useCallback(() => setQrOpen(true), []);
+  const closeQr = useCallback(() => setQrOpen(false), []);
 
   return (
     <main className={`menu-app theme-${restaurant.theme}`}>
-      <a className="back-to-samples" href="/"><ArrowLeft size={15} /> Sample menus</a>
+      <a className="back-to-samples" href="/"><ArrowLeft size={15} /> {copy.navigation.back}</a>
       <header className="menu-hero">
         <img className="menu-hero__image" src={restaurant.coverImage} alt="" fetchPriority="high" onError={(event) => { event.currentTarget.style.display = "none"; }} />
         <div className="menu-hero__veil" />
@@ -106,11 +78,11 @@ export default function MenuPage({ restaurant }) {
             <div className="menu-hero__details">
               <span><MapPin size={15} />{restaurant.city}</span>
               <span className="menu-hero__detail-divider" />
-              <span><Utensils size={15} />Digital menu</span>
+              <span><Utensils size={15} />{copy.menu.digital}</span>
             </div>
           </div>
           <div className="menu-hero__bottom">
-            <span>GOOD FOOD. GOOD COMPANY.</span>
+            <span>{copy.menu.goodFood}</span>
             <span>01 <i /> MENU</span>
           </div>
         </div>
@@ -124,20 +96,21 @@ export default function MenuPage({ restaurant }) {
         onLanguageChange={setLanguage}
         activeCategory={activeCategory}
         onCategoryClick={scrollToCategory}
-        onQrClick={() => setQrOpen(true)}
+        onQrClick={openQr}
+        labels={copy.navigation}
       />
 
       <div className="menu-content content-width">
         <section className="menu-intro">
           <div>
-            <span className="eyebrow">{copy.menuOverline}</span>
-            <h2>{copy.explore}<span>.</span></h2>
+            <span className="eyebrow">{copy.menu.menuOverline}</span>
+            <h2>{copy.menu.explore}<span>.</span></h2>
           </div>
           <div className="menu-intro__aside">
-            <p>{copy.instruction}</p>
-            <div className="dietary-legend" aria-label="Dietary indicators">
-              <span className="dietary-legend__item"><span className="dietary-mark dietary-mark--veg"><span /></span>{copy.vegetarian}</span>
-              <span className="dietary-legend__item"><span className="dietary-mark dietary-mark--nonveg"><span /></span>{copy.nonVegetarian}</span>
+            <p>{copy.menu.instruction}</p>
+            <div className="dietary-legend" aria-label={copy.navigation.categories}>
+              <span className="dietary-legend__item"><span className="dietary-mark dietary-mark--veg"><span /></span>{copy.menu.vegetarian}</span>
+              <span className="dietary-legend__item"><span className="dietary-mark dietary-mark--nonveg"><span /></span>{copy.menu.nonVegetarian}</span>
             </div>
           </div>
         </section>
@@ -156,7 +129,7 @@ export default function MenuPage({ restaurant }) {
                   <div className="menu-category__title">
                     <span className="menu-category__number">{String(index + 1).padStart(2, "0")}</span>
                     <div>
-                      <span className="eyebrow">{restaurant.theme === "royal" ? copy.categoryOverline : copy.littleSomething}</span>
+                      <span className="eyebrow">{restaurant.theme === "royal" ? copy.menu.categoryOverline : copy.menu.littleSomething}</span>
                       <h2>{category.name[language] || category.name.en}</h2>
                     </div>
                   </div>
@@ -176,8 +149,8 @@ export default function MenuPage({ restaurant }) {
 
         <section className="menu-note">
           <span className="menu-note__ornament">✳</span>
-          <div><span className="eyebrow">{copy.noteOverline}</span><p>{copy.note}</p></div>
-          <span className="menu-note__side">{copy.thankYou}</span>
+          <div><span className="eyebrow">{copy.menu.noteOverline}</span><p>{copy.menu.note}</p></div>
+          <span className="menu-note__side">{copy.menu.thankYou}</span>
         </section>
       </div>
 
@@ -186,13 +159,13 @@ export default function MenuPage({ restaurant }) {
           <div className="menu-footer__brand"><BrandMark restaurant compact /><div><strong>{restaurant.name}</strong><span>{restaurant.address}</span></div></div>
           <div className="menu-footer__contact">
             {restaurant.email && <a href={`mailto:${restaurant.email}`}><AtSign size={15} />{restaurant.email}</a>}
-            <button type="button" onClick={() => setQrOpen(true)}><QrCode size={15} />View table QR</button>
+            <button type="button" onClick={openQr}><QrCode size={15} />{copy.menu.viewTableQr}</button>
           </div>
-          <div className="menu-footer__bottom"><span>Digital menu · Sample experience</span><span>Crafted by <b>PixelAura Technologies</b></span></div>
+          <div className="menu-footer__bottom"><span>{copy.menu.sampleExperience}</span><span>Crafted by <b>PixelAura Technologies</b></span></div>
         </div>
       </footer>
 
-      {qrOpen && <QrModal restaurant={restaurant} onClose={() => setQrOpen(false)} />}
+      {qrOpen && <QrModal restaurant={restaurant} language={language} onClose={closeQr} />}
     </main>
   );
 }
