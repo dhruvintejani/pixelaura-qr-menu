@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
 const viewports = [
@@ -102,6 +103,11 @@ test("table-card QR is generated as a separate downloadable PNG", async ({ page 
   await dialog.getByRole("button", { name: "टेबल कार्ड PNG" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("royal-dine-qr-table-card.png");
+
+  const png = await readFile(await download.path());
+  expect(png.toString("hex", 1, 4)).toBe("504e47");
+  expect(png.readUInt32BE(16)).toBe(1080);
+  expect(png.readUInt32BE(20)).toBe(1620);
 });
 
 test("unavailable menu items are clearly marked without removing their prices", async ({ page }) => {
