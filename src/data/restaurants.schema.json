@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pixelaura.example/schemas/restaurant-menu.schema.json",
+  "title": "PixelAura QR Menu restaurant configuration",
+  "description": "Static JSON configuration for one restaurant menu. Each menu must include English, Hindi and one selected regional language.",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "descriptor",
+    "tagline",
+    "city",
+    "address",
+    "logoText",
+    "logoImage",
+    "theme",
+    "sampleLabel",
+    "regionalLanguage",
+    "languages",
+    "coverImage",
+    "languageNames",
+    "categories",
+    "items"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "descriptor": {
+      "type": "string",
+      "minLength": 2
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 2
+    },
+    "city": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "logoText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4
+    },
+    "logoImage": {
+      "type": "string",
+      "pattern": "^/brand/[^\\s]+\\.svg$"
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "cafe",
+        "royal"
+      ]
+    },
+    "sampleLabel": {
+      "type": "string"
+    },
+    "regionalLanguage": {
+      "type": "string",
+      "enum": [
+        "gu",
+        "mr",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "pa"
+      ]
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "en",
+          "hi",
+          "gu",
+          "mr",
+          "ta",
+          "te",
+          "kn",
+          "ml",
+          "bn",
+          "pa"
+        ]
+      }
+    },
+    "coverImage": {
+      "type": "string",
+      "minLength": 8
+    },
+    "languageNames": {
+      "type": "object",
+      "minProperties": 3,
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "$ref": "#/$defs/translations"
+          },
+          "description": {
+            "$ref": "#/$defs/translations"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "categoryId",
+          "name",
+          "description",
+          "price",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/$defs/translations"
+          },
+          "description": {
+            "$ref": "#/$defs/translations"
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "veg",
+              "nonveg"
+            ]
+          },
+          "bestseller": {
+            "type": "boolean"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "image": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "$defs": {
+    "translations": {
+      "type": "object",
+      "required": [
+        "en",
+        "hi"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hi": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "patternProperties": {
+        "^(gu|mr|ta|te|kn|ml|bn|pa)$": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
