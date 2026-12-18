@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://pixelaura.example/schemas/restaurant-menu.schema.json",
   "title": "PixelAura QR Menu restaurant configuration",
-  "description": "Static JSON configuration for one restaurant menu. Each menu must include English, Hindi and one selected regional language.",
+  "description": "Static JSON configuration for one restaurant menu. Each menu must include English, Hindi and one selected regional language. sampleLabel is optional and should be used only to mark demonstration menus.",
   "type": "object",
   "required": [
     "slug",
@@ -14,7 +14,6 @@
     "logoText",
     "logoImage",
     "theme",
-    "sampleLabel",
     "regionalLanguage",
     "languages",
     "coverImage",
