@@ -38,6 +38,7 @@ Update these top-level fields:
 | `logoText` | Short monogram fallback |
 | `logoImage` | Root-relative SVG path under `/brand/` |
 | `theme` | `cafe` or `royal` design theme |
+| `sampleLabel` | Optional label for sample/demo menus; omit for a restaurant customer menu |
 | `regionalLanguage` | One of `gu`, `mr`, `ta`, `te`, `kn`, `ml`, `bn`, `pa` |
 | `languages` | Exactly `en`, `hi`, and the chosen regional language |
 | `coverImage` | Restaurant cover image URL or root-relative asset path |
