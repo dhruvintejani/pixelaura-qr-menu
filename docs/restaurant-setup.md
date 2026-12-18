@@ -71,7 +71,7 @@ The route is generated from the slug. The existing Vercel rewrite sends direct r
 Open the restaurant menu and choose **Table QR**. Download both:
 
 - The standalone QR PNG for flexible use.
-- The branded table-card PNG (or use the print action).
+- The branded 1080 × 1620 (4:6) table-card PNG, or use the 4 × 6 inch browser print action.
 
 The QR encodes the current site origin plus the permanent slug. Once printed, keep both the deployed domain and the slug stable. Menu names, prices, descriptions, photos and availability can be updated in JSON without changing the QR.
 
