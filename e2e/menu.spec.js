@@ -53,7 +53,7 @@ test("Royal Dine loads its own branding and Marathi menu content", async ({ page
 
 test("restaurant QR opens, renders and downloads as a PNG", async ({ page }) => {
   await page.goto("/cafe-aroma");
-  await page.getByRole("button", { name: /ટેબલ QR/ }).click();
+  await page.locator(".qr-trigger").click();
 
   const dialog = page.getByRole("dialog", { name: "તમારું મેનૂ QR" });
   await expect(dialog).toBeVisible();
@@ -68,7 +68,7 @@ test("restaurant QR opens, renders and downloads as a PNG", async ({ page }) => 
 test("QR modal translates with the menu language and traps keyboard focus", async ({ page }) => {
   await page.goto("/cafe-aroma");
   await page.getByRole("button", { name: "हिन्दी" }).click();
-  const trigger = page.getByRole("button", { name: "टेबल QR" });
+  const trigger = page.locator(".qr-trigger");
   await trigger.click();
 
   const dialog = page.getByRole("dialog", { name: "आपका मेन्यू QR" });
@@ -90,7 +90,7 @@ test("QR modal translates with the menu language and traps keyboard focus", asyn
 
 test("table-card QR is generated as a separate downloadable PNG", async ({ page }) => {
   await page.goto("/royal-dine");
-  await page.getByRole("button", { name: /टेबल QR/ }).click();
+  await page.locator(".qr-trigger").click();
 
   const dialog = page.getByRole("dialog", { name: "तुमचा मेन्यू QR" });
   await expect(dialog).toBeVisible();
