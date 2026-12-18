@@ -13,7 +13,10 @@ for (const viewport of viewports) {
     await page.goto("/cafe-aroma");
 
     await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
-    await expect(page.getByRole("img", { name: "Café Aroma logo" })).toBeVisible();
+    const logo = page.locator(".menu-hero__identity .brand-mark__image");
+    await expect(logo).toHaveAttribute("alt", "Café Aroma logo");
+    await expect(logo).toHaveAttribute("src", "/brand/cafe-aroma.svg");
+    await expect.poll(() => logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
     const responsiveImage = page.locator(".menu-item__photo img").first();
     await expect(responsiveImage).toHaveAttribute("srcset", /320w/);
     await expect(responsiveImage).toHaveAttribute("sizes", /112px/);
@@ -130,6 +133,6 @@ test("sample selector shows complete menu sizes and restaurant identity", async 
   const royalCard = page.locator(".sample-card").filter({ hasText: "Royal Dine" });
   await expect(cafeCard).toContainText("20 dishes");
   await expect(royalCard).toContainText("21 dishes");
-  await expect(cafeCard.getByRole("img", { name: "Café Aroma logo" })).toBeVisible();
-  await expect(royalCard.getByRole("img", { name: "Royal Dine logo" })).toBeVisible();
+  await expect(cafeCard.locator(".brand-mark__image")).toHaveAttribute("alt", "Café Aroma logo");
+  await expect(royalCard.locator(".brand-mark__image")).toHaveAttribute("alt", "Royal Dine logo");
 });
