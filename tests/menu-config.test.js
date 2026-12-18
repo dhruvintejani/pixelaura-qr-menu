@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { REQUIRED_MENU_LANGUAGES, SUPPORTED_REGIONAL_LANGUAGES } from "../src/data/languages.js";
+import { UI_TRANSLATIONS } from "../src/data/ui-translations.js";
 
 const slugs = ["cafe-aroma", "royal-dine"];
 const menus = await Promise.all(slugs.map(async (slug) => {
@@ -14,6 +15,34 @@ test("the platform defines the requested regional language set", () => {
   assert.deepEqual(SUPPORTED_REGIONAL_LANGUAGES.map((language) => language.code), [
     "gu", "mr", "ta", "te", "kn", "ml", "bn", "pa",
   ]);
+});
+
+test("the complete menu and QR interface has stored translations for all supported languages", () => {
+  const expectedLanguages = ["en", "hi", ...SUPPORTED_REGIONAL_LANGUAGES.map((language) => language.code)];
+  for (const language of expectedLanguages) {
+    const copy = UI_TRANSLATIONS[language];
+    assert.ok(copy, `Missing UI translations for ${language}`);
+    for (const key of ["language", "chooseLanguage", "tableQr", "back", "categories"]) {
+      assert.ok(copy.navigation[key], `Missing navigation label ${language}/${key}`);
+    }
+    for (const key of [
+      "digital", "goodFood", "menuOverline", "explore", "instruction", "categoryOverline",
+      "littleSomething", "noteOverline", "note", "thankYou", "vegetarian", "nonVegetarian",
+      "viewTableQr", "sampleExperience",
+    ]) {
+      assert.ok(copy.menu[key], `Missing menu label ${language}/${key}`);
+    }
+    for (const key of ["favourite", "unavailable", "status"]) {
+      assert.ok(copy.items[key], `Missing item label ${language}/${key}`);
+    }
+    for (const key of [
+      "ready", "title", "scan", "creating", "download", "tableCard", "preparing", "print",
+      "copied", "copy", "footnote", "createError", "exportError", "popupError", "copyError",
+      "cardEyebrow", "cardScan", "camera", "cardFooter",
+    ]) {
+      assert.ok(copy.qr[key], `Missing QR label ${language}/${key}`);
+    }
+  }
 });
 
 test("each sample restaurant has a unique permanent slug and three languages", () => {
