@@ -17,6 +17,8 @@ export default function MenuPage({ restaurant }) {
   const [activeCategory, setActiveCategory] = useState(restaurant.categories[0]?.id ?? "");
   const [qrOpen, setQrOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [dietaryFilter, setDietaryFilter] = useState("all");
+  const hasDietaryOptions = restaurant.items.some((item) => item.type === "nonveg");
   const normalizedSearchQuery = normalizeSearchText(searchQuery);
   const copy = getUiTranslations(language);
 
@@ -28,9 +30,11 @@ export default function MenuPage({ restaurant }) {
   }, [restaurant]);
 
   const filteredCategories = useMemo(() => restaurant.categories.reduce((matches, category) => {
-    const categoryItems = itemGroups[category.id] || [];
+    const categoryItems = (itemGroups[category.id] || []).filter((item) => (
+      dietaryFilter === "all" || item.type === dietaryFilter
+    ));
     if (!normalizedSearchQuery) {
-      matches.push({ category, items: categoryItems });
+      if (categoryItems.length || dietaryFilter === "all") matches.push({ category, items: categoryItems });
       return matches;
     }
 
@@ -49,7 +53,7 @@ export default function MenuPage({ restaurant }) {
 
     if (matchingItems.length) matches.push({ category, items: matchingItems });
     return matches;
-  }, []), [restaurant.categories, itemGroups, language, normalizedSearchQuery]);
+  }, []), [restaurant.categories, itemGroups, language, normalizedSearchQuery, dietaryFilter]);
 
   const visibleCategories = useMemo(
     () => filteredCategories.map(({ category }) => category),
@@ -182,6 +186,13 @@ export default function MenuPage({ restaurant }) {
               </button>
             )}
           </div>
+          {hasDietaryOptions && (
+            <div className="dietary-filter" role="group" aria-label={copy.menu.dietaryFilter}>
+              <button type="button" className={dietaryFilter === "all" ? "is-active" : ""} aria-pressed={dietaryFilter === "all"} onClick={() => setDietaryFilter("all")}>{copy.menu.allDishes}</button>
+              <button type="button" className={dietaryFilter === "veg" ? "is-active" : ""} aria-pressed={dietaryFilter === "veg"} onClick={() => setDietaryFilter("veg")}>{copy.menu.vegetarianOnly}</button>
+              <button type="button" className={dietaryFilter === "nonveg" ? "is-active" : ""} aria-pressed={dietaryFilter === "nonveg"} onClick={() => setDietaryFilter("nonveg")}>{copy.menu.nonVegetarianOnly}</button>
+            </div>
+          )}
           {normalizedSearchQuery && (
             <span className="menu-search__status" aria-live="polite">
               {copy.menu.searchCount.replace("{count}", String(resultCount))}

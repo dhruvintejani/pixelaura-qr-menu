@@ -156,10 +156,37 @@ test("menu search filters matching dishes, reports empty results and clears clea
 test("Tamil menu search uses translated labels and matches Tamil dish names", async ({ page }) => {
   await page.goto("/malar-tiffin-house");
   const search = page.getByRole("searchbox", { name: "மெனுவில் தேடுங்கள்" });
-  await search.fill("நெய்");
+  await search.fill("மினி இட்லி");
   await expect(page.getByRole("heading", { name: "நெய் பொடி மினி இட்லி" })).toBeVisible();
   await expect(page.locator(".menu-item")).toHaveCount(1);
   await expect(page.locator(".menu-search__status")).toContainText("1");
+});
+test("dietary filters combine with search on a mixed menu", async ({ page }) => {
+  await page.goto("/royal-dine");
+  await page.getByRole("button", { name: "English" }).click();
+
+  const filter = page.getByRole("group", { name: "Dietary filter" });
+  const all = filter.getByRole("button", { name: "All dishes" });
+  const veg = filter.getByRole("button", { name: "Vegetarian" });
+  const nonVeg = filter.getByRole("button", { name: "Non-vegetarian" });
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+
+  await veg.click();
+  await expect(veg).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".menu-item")).toHaveCount(17);
+  await expect(page.getByRole("heading", { name: "Paneer lababdar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Old Delhi butter chicken" })).toHaveCount(0);
+
+  const search = page.getByRole("searchbox", { name: "Search menu" });
+  await search.fill("chicken");
+  await expect(page.getByText("No dishes found. Try another name or ingredient.")).toBeVisible();
+  await nonVeg.click();
+  await expect(page.getByRole("heading", { name: "Old Delhi butter chicken" })).toBeVisible();
+  await expect(page.locator(".menu-item")).toHaveCount(3);
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(page.locator(".menu-item")).toHaveCount(4);
+  await all.click();
+  await expect(page.locator(".menu-item")).toHaveCount(21);
 });
 test("unavailable menu items are clearly marked without removing their prices", async ({ page }) => {
   await page.goto("/cafe-aroma");
