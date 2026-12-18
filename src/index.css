@@ -451,3 +451,107 @@ img { display: block; max-width: 100%; }
   .menu-item { min-height: 124px; }
   .menu-item__photo { flex-basis: 104px; width: 104px; min-height: 102px; }
 }
+
+
+/* Global motion system — consistent, lightweight and touch-friendly */
+:root {
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+  --motion-ease: cubic-bezier(.22,.75,.25,1);
+  --motion-spring: cubic-bezier(.2,.85,.25,1.15);
+}
+
+html { scroll-behavior: smooth; }
+a, button, input, .menu-item, .sample-card, .category-pill,
+.language-switcher__option, .dietary-filter button, .qr-trigger,
+.back-to-samples, .icon-button {
+  transition-timing-function: var(--motion-ease);
+}
+
+button, a { touch-action: manipulation; }
+button:active:not(:disabled), .button:active:not(:disabled) { transform: scale(.975); }
+a:focus-visible, button:focus-visible { transition: outline-offset var(--motion-fast) var(--motion-ease); }
+
+.route-transition {
+  min-height: 100vh;
+  animation: route-enter 480ms var(--motion-ease) both;
+  transform-origin: 50% 12%;
+}
+@keyframes route-enter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0); filter: blur(2px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+
+.showcase-nav, .showcase-hero__copy, .showcase-hero__visual,
+.sample-section__heading, .showcase-footer {
+  animation: content-rise 650ms var(--motion-ease) both;
+}
+.showcase-hero__visual { animation-delay: 80ms; }
+.sample-section__heading { animation-delay: 120ms; }
+.sample-card {
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.sample-card:nth-child(2) { animation-delay: 70ms; }
+.sample-card:nth-child(3) { animation-delay: 140ms; }
+
+.menu-hero__content { animation: content-rise 680ms var(--motion-ease) both; }
+.menu-navigation { animation: content-rise 520ms var(--motion-ease) 70ms both; }
+.menu-intro, .menu-search { animation: content-rise 520ms var(--motion-ease) 110ms both; }
+.menu-category { animation: content-rise 560ms var(--motion-ease) both; }
+.menu-category:nth-child(2) { animation-delay: 55ms; }
+.menu-category:nth-child(3) { animation-delay: 100ms; }
+.menu-category:nth-child(4) { animation-delay: 145ms; }
+.menu-category:nth-child(5) { animation-delay: 190ms; }
+.menu-item {
+  backface-visibility: hidden;
+  animation: item-enter 460ms var(--motion-ease) both;
+}
+.menu-item-grid > .menu-item:nth-child(2) { animation-delay: 35ms; }
+.menu-item-grid > .menu-item:nth-child(3) { animation-delay: 70ms; }
+.menu-item-grid > .menu-item:nth-child(4) { animation-delay: 105ms; }
+.menu-item-grid > .menu-item:nth-child(5) { animation-delay: 140ms; }
+.menu-item-grid > .menu-item:nth-child(6) { animation-delay: 175ms; }
+@keyframes content-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes item-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.992); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.menu-item, .sample-card { transition: transform 260ms var(--motion-ease), box-shadow 260ms var(--motion-ease), border-color 260ms var(--motion-ease), background-color 260ms var(--motion-ease); }
+.menu-item__photo, .sample-card__image img { transition: transform 700ms var(--motion-ease), opacity 350ms ease; }
+.category-pill, .language-switcher__option, .dietary-filter button {
+  transition: color 220ms var(--motion-ease), background-color 220ms var(--motion-ease), border-color 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease), transform 220ms var(--motion-ease);
+}
+.category-pill:active, .language-switcher__option:active, .dietary-filter button:active { transform: scale(.96); }
+.menu-search input { transition: border-color 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease), background-color 220ms var(--motion-ease); }
+.menu-search__clear { transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--motion-ease); }
+.qr-trigger, .back-to-samples, .menu-footer button { transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms var(--motion-ease); }
+.qr-trigger:hover, .menu-footer button:hover { transform: translateY(-1px); }
+.qr-overlay { animation-duration: 240ms; }
+.qr-dialog { animation-duration: 340ms; }
+.menu-note { animation: content-rise 650ms var(--motion-ease) 180ms both; }
+.menu-footer { animation: content-rise 650ms var(--motion-ease) 220ms both; }
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-item:hover { transform: translateY(-3px); }
+  .sample-card:hover { transform: translateY(-7px); }
+  .category-pill:hover, .language-switcher__option:hover, .dietary-filter button:hover { transform: translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .route-transition, .showcase-nav, .showcase-hero__copy, .showcase-hero__visual,
+  .sample-section__heading, .showcase-footer, .menu-hero__content, .menu-navigation,
+  .menu-intro, .menu-search, .menu-category, .menu-item, .menu-note, .menu-footer {
+    animation: none !important;
+  }
+  .menu-item, .sample-card, .category-pill, .language-switcher__option,
+  .dietary-filter button, .menu-search input, .qr-dialog, .qr-overlay {
+    transition-duration: .01ms !important;
+  }
+}
