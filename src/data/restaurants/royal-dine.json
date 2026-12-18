@@ -358,6 +358,114 @@
       "type": "veg",
       "bestseller": false,
       "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "dahi-ke-kebab",
+      "categoryId": "starters",
+      "name": {
+        "en": "Dahi ke kebab",
+        "hi": "दही के कबाब",
+        "mr": "दहीचे कबाब"
+      },
+      "description": {
+        "en": "Silky hung-curd kebabs with roasted cumin, coriander and a crisp golden crust.",
+        "hi": "भुने जीरे और धनिये के साथ सुनहरी परत वाले मुलायम दही के कबाब।",
+        "mr": "भाजलेले जिरे आणि कोथिंबीर घालून सोनेरी भाजलेले मऊ दह्याचे कबाब."
+      },
+      "price": 325,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "chicken-seekh",
+      "categoryId": "starters",
+      "name": {
+        "en": "Angara chicken seekh",
+        "hi": "अंगारा चिकन सीख",
+        "mr": "अंगारा चिकन सीख"
+      },
+      "description": {
+        "en": "Minced chicken with green chilli, mint and warm spices, grilled over charcoal.",
+        "hi": "हरी मिर्च, पुदीना और मसालों के साथ कोयले पर ग्रिल किया हुआ चिकन।",
+        "mr": "हिरवी मिरची, पुदिना आणि मसाल्यांसह कोळशावर भाजलेले चिकन."
+      },
+      "price": 395,
+      "type": "nonveg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "subz-hand",
+      "categoryId": "mains",
+      "name": {
+        "en": "Subz handi",
+        "hi": "सब्ज़ हांडी",
+        "mr": "सुब्द हंडी"
+      },
+      "description": {
+        "en": "Garden vegetables simmered in a fragrant cashew, tomato and fenugreek gravy.",
+        "hi": "काजू, टमाटर और मेथी की खुशबूदार ग्रेवी में पकी मौसमी सब्ज़ियाँ।",
+        "mr": "काजू, टोमॅटो आणि मेथीच्या सुगंधी रस्स्यात शिजवलेल्या हंगामी भाज्या."
+      },
+      "price": 355,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "laccha-paratha",
+      "categoryId": "breads",
+      "name": {
+        "en": "Tandoori laccha paratha",
+        "hi": "तंदूरी लच्छा पराठा",
+        "mr": "तंदुरी लच्छा पराठा"
+      },
+      "description": {
+        "en": "A flaky, layered whole-wheat paratha finished with a little ghee.",
+        "hi": "परतदार गेहूँ का पराठा, ऊपर से हल्के घी के साथ।",
+        "mr": "पापुद्रेदार गव्हाचा पराठा, वरून थोडे तूप लावून."
+      },
+      "price": 85,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1600628422019-1c6b5b9e8e1d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "saffron-pulao",
+      "categoryId": "rice",
+      "name": {
+        "en": "Saffron peas pulao",
+        "hi": "केसर मटर पुलाव",
+        "mr": "केशर मटार पुलाव"
+      },
+      "description": {
+        "en": "Fragrant basmati with green peas, saffron and whole warming spices.",
+        "hi": "हरे मटर, केसर और साबुत खुशबूदार मसालों के साथ बासमती चावल।",
+        "mr": "हिरवे वाटाणे, केशर आणि सुगंधी गरम मसाल्यांसह बासमती भात."
+      },
+      "price": 285,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "rasmalai",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Royal kesar rasmalai",
+        "hi": "रॉयल केसर रस मलाई",
+        "mr": "रॉयल केशर रस मलाई"
+      },
+      "description": {
+        "en": "Soft chenna rounds in chilled saffron milk with pistachio and almond.",
+        "hi": "पिस्ते और बादाम वाले ठंडे केसरिया दूध में नरम छेना।",
+        "mr": "पिस्ता आणि बदाम घातलेल्या थंड केशर दुधातील मऊ छेना."
+      },
+      "price": 190,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1593701461250-d7b22dfd3a9c?auto=format&fit=crop&w=900&q=82"
     }
   ],
   "logoImage": "/brand/royal-dine.svg"
