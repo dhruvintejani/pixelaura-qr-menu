@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { Check, Download, ExternalLink, Printer, QrCode, X } from "lucide-react";
+import { getUiTranslations } from "../data/ui-translations";
 
 function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -23,11 +24,14 @@ function roundedRect(context, x, y, width, height, radius) {
   context.closePath();
 }
 
-export default function QrModal({ restaurant, onClose }) {
+export default function QrModal({ restaurant, language = "en", onClose }) {
   const [qrData, setQrData] = useState("");
   const [error, setError] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const copy = getUiTranslations(language).qr;
   const menuUrl = useMemo(
     () => new URL(`/${restaurant.slug}`, window.location.origin).toString(),
     [restaurant.slug],
@@ -43,17 +47,48 @@ export default function QrModal({ restaurant, onClose }) {
     }).then((data) => {
       if (current) setQrData(data);
     }).catch(() => {
-      if (current) setError("The QR code could not be created. Please try again.");
+      if (current) setError(copy.createError);
     });
     return () => { current = false; };
-  }, [menuUrl]);
+  }, [menuUrl, copy.createError]);
 
   useEffect(() => {
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 0);
     const onKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll(
+        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
   }, [onClose]);
 
   const downloadQr = () => {
@@ -64,6 +99,7 @@ export default function QrModal({ restaurant, onClose }) {
   const downloadTableCard = async () => {
     if (!qrData) return;
     setDownloading(true);
+    setError("");
     try {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
@@ -86,7 +122,7 @@ export default function QrModal({ restaurant, onClose }) {
       context.fillStyle = "#e4d3b1";
       context.font = "600 25px Manrope, Arial, sans-serif";
       context.letterSpacing = "7px";
-      context.fillText("A MENU MADE TO BE SAVOURED", 540, 145);
+      context.fillText(copy.cardEyebrow, 540, 145, 920);
 
       context.fillStyle = "#fffaf0";
       context.font = "600 78px Georgia, serif";
@@ -95,7 +131,7 @@ export default function QrModal({ restaurant, onClose }) {
 
       context.fillStyle = "#e4d3b1";
       context.font = "400 30px Arial, sans-serif";
-      context.fillText("SCAN TO EXPLORE OUR MENU", 540, 340);
+      context.fillText(copy.cardScan, 540, 340, 920);
 
       const qrImage = new Image();
       qrImage.src = qrData;
@@ -111,14 +147,14 @@ export default function QrModal({ restaurant, onClose }) {
 
       context.fillStyle = "#fffaf0";
       context.font = "500 31px Arial, sans-serif";
-      context.fillText("Point your camera here", 540, 1200);
+      context.fillText(copy.camera, 540, 1200, 920);
       context.fillStyle = "#e4d3b1";
       context.font = "500 23px Arial, sans-serif";
-      context.fillText("DIGITAL MENU  ·  PIXELAURA TECHNOLOGIES", 540, 1255);
+      context.fillText(copy.cardFooter, 540, 1255, 960);
 
       downloadDataUrl(canvas.toDataURL("image/png"), `${restaurant.slug}-qr-table-card.png`);
     } catch {
-      setError("The table card could not be exported on this device.");
+      setError(copy.exportError);
     } finally {
       setDownloading(false);
     }
@@ -128,13 +164,16 @@ export default function QrModal({ restaurant, onClose }) {
     if (!qrData) return;
     const popup = window.open("", "_blank", "width=520,height=720");
     if (!popup) {
-      setError("Please allow pop-ups to print the table card.");
+      setError(copy.popupError);
       return;
     }
     const name = escapeHtml(restaurant.name);
     const descriptor = escapeHtml(restaurant.descriptor);
+    const eyebrow = escapeHtml(copy.cardEyebrow);
+    const scan = escapeHtml(copy.cardScan);
+    const footer = escapeHtml(copy.cardFooter);
     popup.document.open();
-    popup.document.write(`<!doctype html><html><head><title>${name} · Menu QR</title>
+    popup.document.write(`<!doctype html><html lang="${escapeHtml(language)}"><head><title>${name} · ${escapeHtml(copy.title)}</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <style>
         *{box-sizing:border-box}body{margin:0;background:#f3f0e8;font-family:Arial,sans-serif;color:#fff}
@@ -144,7 +183,7 @@ export default function QrModal({ restaurant, onClose }) {
         img{width:min(76vw,350px);height:auto;background:white;padding:12px;border-radius:8px}.scan{font-size:12px;letter-spacing:2px;margin:28px 0 0}
         .footer{font-size:9px;letter-spacing:1.5px;color:#d7c29e;margin-top:34px}
         @page{size:4in 6in;margin:0}@media print{html,body{width:4in;height:6in}.card{width:4in;height:6in;min-height:6in;padding:12px}.frame{min-height:calc(6in - 24px);padding:20px 10px}.name{font-size:30px}img{width:2.55in;padding:8px}}
-      </style></head><body><main class="card"><section class="frame"><div class="eyebrow">A MENU MADE TO BE SAVOURED</div><h1 class="name">${name}</h1><p class="desc">${descriptor}</p><img src="${qrData}" alt="QR code for the menu" /><p class="scan">SCAN TO EXPLORE OUR MENU</p><div class="footer">PIXELAURA TECHNOLOGIES</div></section></main>
+      </style></head><body><main class="card"><section class="frame"><div class="eyebrow">${eyebrow}</div><h1 class="name">${name}</h1><p class="desc">${descriptor}</p><img src="${qrData}" alt="QR code for the menu" /><p class="scan">${scan}</p><div class="footer">${footer}</div></section></main>
       <script>window.onload=()=>setTimeout(()=>window.print(),350);</script></body></html>`);
     popup.document.close();
   };
@@ -155,7 +194,7 @@ export default function QrModal({ restaurant, onClose }) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      setError("Your browser couldn't copy the link. You can copy it from the address bar.");
+      setError(copy.copyError);
     }
   };
 
@@ -163,42 +202,49 @@ export default function QrModal({ restaurant, onClose }) {
     <div className="qr-overlay" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose();
     }}>
-      <section className="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <section
+        className="qr-dialog"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qr-title"
+        aria-describedby="qr-description"
+      >
         <div className="qr-dialog__header">
           <div className="qr-dialog__heading">
             <span className="qr-dialog__icon"><QrCode size={19} /></span>
-            <div><span className="eyebrow">READY FOR YOUR TABLE</span><h2 id="qr-title">Your menu QR</h2></div>
+            <div><span className="eyebrow">{copy.ready}</span><h2 id="qr-title">{copy.title}</h2></div>
           </div>
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Close QR code dialog"><X size={19} /></button>
+          <button ref={closeButtonRef} type="button" className="icon-button" onClick={onClose} aria-label={`${copy.title} · Close`}><X size={19} /></button>
         </div>
 
         <div className="qr-preview">
           <div className="qr-preview__frame">
-            {qrData ? <img src={qrData} alt={`QR code linking to ${restaurant.name} menu`} /> : <div className="qr-loading"><span className="spinner" />Creating QR code…</div>}
+            {qrData ? <img src={qrData} alt={`QR code linking to ${restaurant.name} menu`} /> : <div className="qr-loading"><span className="spinner" />{copy.creating}</div>}
           </div>
-          <span className="eyebrow">SCAN TO EXPLORE</span>
+          <span className="eyebrow">{copy.scan}</span>
           <h3>{restaurant.name}</h3>
           <p>{restaurant.descriptor}</p>
           <span className="qr-preview__url">{menuUrl.replace(/^https?:\/\//, "")}</span>
         </div>
 
         {error && <p className="qr-error" role="alert">{error}</p>}
-        <div className="qr-actions">
+        <div className="qr-actions" aria-busy={downloading}>
           <button type="button" className="button button--dark" onClick={downloadQr} disabled={!qrData}>
-            <Download size={16} /> Download QR PNG
+            <Download size={16} /> {copy.download}
           </button>
           <button type="button" className="button button--outline" onClick={downloadTableCard} disabled={!qrData || downloading}>
-            <Download size={16} /> {downloading ? "Preparing…" : "Table card PNG"}
+            <Download size={16} /> {downloading ? copy.preparing : copy.tableCard}
           </button>
           <button type="button" className="button button--soft" onClick={printTableCard} disabled={!qrData}>
-            <Printer size={16} /> Print table card
+            <Printer size={16} /> {copy.print}
           </button>
           <button type="button" className="qr-copy" onClick={copyLink}>
             {copied ? <Check size={15} /> : <ExternalLink size={15} />}
-            {copied ? "Link copied" : "Copy permanent menu link"}
+            {copied ? copy.copied : copy.copy}
           </button>
         </div>
-        <p className="qr-footnote">This QR code always opens this restaurant's menu URL. Update the menu content without changing the link.</p>
+        <p id="qr-description" className="qr-footnote">{copy.footnote}</p>
       </section>
     </div>
   );
