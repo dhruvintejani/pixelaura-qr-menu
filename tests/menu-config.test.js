@@ -26,7 +26,7 @@ test("the complete menu and QR interface has stored translations for all support
       assert.ok(copy.navigation[key], `Missing navigation label ${language}/${key}`);
     }
     for (const key of [
-      "digital", "goodFood", "menuOverline", "explore", "instruction", "categoryOverline",
+      "digital", "goodFood", "menuOverline", "explore", "instruction", "categoryOverline", "searchLabel", "searchPlaceholder", "clearSearch", "searchEmpty", "searchCount",
       "littleSomething", "noteOverline", "note", "thankYou", "vegetarian", "nonVegetarian",
       "viewTableQr", "sampleExperience",
     ]) {

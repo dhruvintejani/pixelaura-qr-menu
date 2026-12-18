@@ -133,6 +133,34 @@ test("table-card QR is generated as a separate downloadable PNG", async ({ page 
   expect(png.readUInt32BE(20)).toBe(1620);
 });
 
+test("menu search filters matching dishes, reports empty results and clears cleanly", async ({ page }) => {
+  await page.goto("/cafe-aroma");
+  await page.getByRole("button", { name: "English" }).click();
+
+  const search = page.getByRole("searchbox", { name: "Search menu" });
+  await search.fill("pesto");
+  await expect(page.getByRole("heading", { name: "Pesto paneer melt" })).toBeVisible();
+  await expect(page.locator(".menu-category")).toHaveCount(1);
+  await expect(page.locator(".menu-item")).toHaveCount(1);
+  await expect(page.locator(".menu-search__status")).toHaveText("1 dishes found");
+
+  await search.fill("nothing-matches-this");
+  await expect(page.getByText("No dishes found. Try another name or ingredient.")).toBeVisible();
+  await expect(page.locator(".menu-category")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(page.locator(".menu-item")).toHaveCount(20);
+  await expect(page.locator(".menu-category")).toHaveCount(5);
+});
+
+test("Tamil menu search uses translated labels and matches Tamil dish names", async ({ page }) => {
+  await page.goto("/malar-tiffin-house");
+  const search = page.getByRole("searchbox", { name: "மெனுவில் தேடுங்கள்" });
+  await search.fill("நெய்");
+  await expect(page.getByRole("heading", { name: "நெய் பொடி மினி இட்லி" })).toBeVisible();
+  await expect(page.locator(".menu-item")).toHaveCount(1);
+  await expect(page.locator(".menu-search__status")).toContainText("1");
+});
 test("unavailable menu items are clearly marked without removing their prices", async ({ page }) => {
   await page.goto("/cafe-aroma");
   await page.getByRole("button", { name: "English" }).click();

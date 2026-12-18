@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, AtSign, MapPin, QrCode, Utensils } from "lucide-react";
+import { ArrowLeft, AtSign, MapPin, QrCode, Search, Utensils, X } from "lucide-react";
 import BrandMark from "../components/BrandMark";
 import CategoryNavigation from "../components/CategoryNavigation";
 import MenuItemCard from "../components/MenuItemCard";
@@ -7,6 +7,7 @@ import QrModal from "../components/QrModal";
 import { getUiTranslations } from "../data/ui-translations";
 
 const THEME_COLORS = { cafe: "#f7f5ef", royal: "#f4f0e7", tiffin: "#f5f2e8" };
+const normalizeSearchText = (value) => String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
 
 export default function MenuPage({ restaurant }) {
   const initialLanguage = restaurant.languages.includes(restaurant.regionalLanguage)
@@ -15,6 +16,8 @@ export default function MenuPage({ restaurant }) {
   const [language, setLanguage] = useState(initialLanguage);
   const [activeCategory, setActiveCategory] = useState(restaurant.categories[0]?.id ?? "");
   const [qrOpen, setQrOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const normalizedSearchQuery = normalizeSearchText(searchQuery);
   const copy = getUiTranslations(language);
 
   const itemGroups = useMemo(() => {
@@ -23,6 +26,39 @@ export default function MenuPage({ restaurant }) {
       return groups;
     }, {});
   }, [restaurant]);
+
+  const filteredCategories = useMemo(() => restaurant.categories.reduce((matches, category) => {
+    const categoryItems = itemGroups[category.id] || [];
+    if (!normalizedSearchQuery) {
+      matches.push({ category, items: categoryItems });
+      return matches;
+    }
+
+    const categoryText = normalizeSearchText([
+      category.name?.[language], category.name?.en,
+      category.description?.[language], category.description?.en,
+    ].filter(Boolean).join(" "));
+    const categoryMatches = categoryText.includes(normalizedSearchQuery);
+    const matchingItems = categoryMatches ? categoryItems : categoryItems.filter((item) => {
+      const itemText = normalizeSearchText([
+        item.name?.[language], item.name?.en,
+        item.description?.[language], item.description?.en,
+      ].filter(Boolean).join(" "));
+      return itemText.includes(normalizedSearchQuery);
+    });
+
+    if (matchingItems.length) matches.push({ category, items: matchingItems });
+    return matches;
+  }, []), [restaurant.categories, itemGroups, language, normalizedSearchQuery]);
+
+  const visibleCategories = useMemo(
+    () => filteredCategories.map(({ category }) => category),
+    [filteredCategories],
+  );
+  const resultCount = useMemo(
+    () => filteredCategories.reduce((count, section) => count + section.items.length, 0),
+    [filteredCategories],
+  );
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -39,7 +75,7 @@ export default function MenuPage({ restaurant }) {
   }, [language, restaurant]);
 
   useEffect(() => {
-    const sections = restaurant.categories
+    const sections = visibleCategories
       .map((category) => document.getElementById(`menu-${category.id}`))
       .filter(Boolean);
     if (!sections.length || !("IntersectionObserver" in window)) return undefined;
@@ -51,7 +87,13 @@ export default function MenuPage({ restaurant }) {
     }, { rootMargin: "-150px 0px -62% 0px", threshold: [0, 0.1, 0.35] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [restaurant]);
+  }, [visibleCategories]);
+
+  useEffect(() => {
+    if (visibleCategories.length && !visibleCategories.some((category) => category.id === activeCategory)) {
+      setActiveCategory(visibleCategories[0].id);
+    }
+  }, [visibleCategories, activeCategory]);
 
   const scrollToCategory = useCallback((categoryId) => {
     setActiveCategory(categoryId);
@@ -92,7 +134,7 @@ export default function MenuPage({ restaurant }) {
       </header>
 
       <CategoryNavigation
-        categories={restaurant.categories}
+        categories={visibleCategories}
         languages={restaurant.languages}
         languageNames={restaurant.languageNames}
         language={language}
@@ -118,10 +160,38 @@ export default function MenuPage({ restaurant }) {
           </div>
         </section>
 
-        <div className="menu-sections">
-          {restaurant.categories.map((category, index) => {
-            const items = itemGroups[category.id] || [];
-            return (
+        <div className="menu-search">
+          <div className="menu-search__field">
+            <Search className="menu-search__icon" size={18} aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              aria-label={copy.menu.searchLabel}
+              placeholder={copy.menu.searchPlaceholder}
+              autoComplete="off"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="menu-search__clear"
+                aria-label={copy.menu.clearSearch}
+                onClick={() => setSearchQuery("")}
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          {normalizedSearchQuery && (
+            <span className="menu-search__status" aria-live="polite">
+              {copy.menu.searchCount.replace("{count}", String(resultCount))}
+            </span>
+          )}
+        </div>
+
+        {filteredCategories.length ? (
+          <div className="menu-sections">
+            {filteredCategories.map(({ category, items }, index) => (
               <section
                 className="menu-category"
                 id={`menu-${category.id}`}
@@ -138,17 +208,15 @@ export default function MenuPage({ restaurant }) {
                   </div>
                   <p>{category.description?.[language] || category.description?.en}</p>
                 </div>
-                {items.length ? (
-                  <div className="menu-item-grid">
-                    {items.map((item) => <MenuItemCard item={item} language={language} key={item.id} />)}
-                  </div>
-                ) : (
-                  <p className="empty-category">{copy.menu.emptyCategory}</p>
-                )}
+                <div className="menu-item-grid">
+                  {items.map((item) => <MenuItemCard item={item} language={language} key={item.id} />)}
+                </div>
               </section>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="menu-search__empty" role="status">{copy.menu.searchEmpty}</p>
+        )}
 
         <section className="menu-note">
           <span className="menu-note__ornament">✳</span>

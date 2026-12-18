@@ -1,6 +1,9 @@
 const en = {
   navigation: { language: "Menu language", chooseLanguage: "Choose menu language", tableQr: "Table QR", back: "Sample menus", categories: "Menu categories" },
   menu: {
+    searchLabel: "Search menu", searchPlaceholder: "Search dishes, ingredients or categories",
+    clearSearch: "Clear search", searchEmpty: "No dishes found. Try another name or ingredient.",
+    searchCount: "{count} dishes found",
     digital: "Digital menu", goodFood: "GOOD FOOD. GOOD COMPANY.", menuOverline: "MADE FRESH, JUST FOR YOU",
     explore: "Explore the menu", instruction: "Take your time, find your favourite. Please share your order with your server.",
     categoryOverline: "FROM OUR KITCHEN", littleSomething: "A LITTLE SOMETHING",
@@ -28,6 +31,9 @@ export const UI_TRANSLATIONS = {
   hi: {
     navigation: { language: "मेन्यू की भाषा", chooseLanguage: "मेन्यू की भाषा चुनें", tableQr: "टेबल QR", back: "सैंपल मेन्यू", categories: "मेन्यू श्रेणियाँ" },
     menu: {
+    searchLabel: "मेन्यू खोजें", searchPlaceholder: "व्यंजन, सामग्री या श्रेणियाँ खोजें",
+    clearSearch: "खोज साफ़ करें", searchEmpty: "कोई व्यंजन नहीं मिला। कोई दूसरा नाम या सामग्री आज़माएँ।",
+    searchCount: "{count} व्यंजन मिले",
       digital: "डिजिटल मेन्यू", goodFood: "अच्छा खाना। अच्छी संगत।", menuOverline: "आपके लिए ताज़ा तैयार",
       explore: "मेन्यू देखें", instruction: "आराम से चुनें और अपना पसंदीदा व्यंजन वेटर को बताएं।",
       categoryOverline: "हमारी रसोई से", littleSomething: "कुछ खास",
@@ -53,6 +59,9 @@ export const UI_TRANSLATIONS = {
   gu: {
     navigation: { language: "મેનૂની ભાષા", chooseLanguage: "મેનૂની ભાષા પસંદ કરો", tableQr: "ટેબલ QR", back: "નમૂના મેનૂ", categories: "મેનૂની શ્રેણીઓ" },
     menu: {
+    searchLabel: "મેનૂ શોધો", searchPlaceholder: "વાનગીઓ, સામગ્રી અથવા શ્રેણીઓ શોધો",
+    clearSearch: "શોધ સાફ કરો", searchEmpty: "કોઈ વાનગી મળી નથી. બીજું નામ અથવા સામગ્રી અજમાવો.",
+    searchCount: "{count} વાનગીઓ મળી",
       digital: "ડિજિટલ મેનૂ", goodFood: "સારું ભોજન. સારો સાથ.", menuOverline: "તમારા માટે તાજું તૈયાર",
       explore: "મેનૂ જુઓ", instruction: "આરામથી પસંદ કરો અને તમારો ઓર્ડર વેઇટરને જણાવો.",
       categoryOverline: "અમારા રસોડામાંથી", littleSomething: "કંઈક ખાસ",
@@ -78,6 +87,9 @@ export const UI_TRANSLATIONS = {
   mr: {
     navigation: { language: "मेन्यूची भाषा", chooseLanguage: "मेन्यूची भाषा निवडा", tableQr: "टेबल QR", back: "नमुना मेन्यू", categories: "मेन्यू विभाग" },
     menu: {
+    searchLabel: "मेन्यू शोधा", searchPlaceholder: "पदार्थ, साहित्य किंवा विभाग शोधा",
+    clearSearch: "शोध साफ करा", searchEmpty: "कोणतेही पदार्थ सापडले नाहीत. दुसरे नाव किंवा साहित्य वापरून पाहा.",
+    searchCount: "{count} पदार्थ सापडले",
       digital: "डिजिटल मेन्यू", goodFood: "चांगले जेवण. छान सोबत.", menuOverline: "तुमच्यासाठी ताजे तयार",
       explore: "मेन्यू पाहा", instruction: "निवांतपणे निवडा आणि तुमची ऑर्डर वेटरला सांगा.",
       categoryOverline: "आमच्या स्वयंपाकघरातून", littleSomething: "काहीतरी खास",
@@ -103,6 +115,9 @@ export const UI_TRANSLATIONS = {
   ta: {
     navigation: { language: "மெனு மொழி", chooseLanguage: "மெனு மொழியைத் தேர்ந்தெடுக்கவும்", tableQr: "மேசை QR", back: "மாதிரி மெனுக்கள்", categories: "மெனு வகைகள்" },
     menu: {
+    searchLabel: "மெனுவில் தேடுங்கள்", searchPlaceholder: "உணவுகள், பொருட்கள் அல்லது வகைகளைத் தேடுங்கள்",
+    clearSearch: "தேடலை அழிக்கவும்", searchEmpty: "உணவுகள் எதுவும் கிடைக்கவில்லை. வேறு பெயர் அல்லது பொருளை முயற்சிக்கவும்.",
+    searchCount: "{count} உணவுகள் கண்டறியப்பட்டன",
       digital: "டிஜிட்டல் மெனு", goodFood: "சுவையான உணவு. இனிய தருணங்கள்.", menuOverline: "உங்களுக்காகப் புதிதாகத் தயாரிக்கப்பட்டது",
       explore: "மெனுவைப் பாருங்கள்", instruction: "நிதானமாகத் தேர்வு செய்து, உங்கள் ஆர்டரைப் பணியாளரிடம் தெரிவிக்கவும்.",
       categoryOverline: "எங்கள் சமையலறையிலிருந்து", littleSomething: "சிறப்பான ஒன்று",
@@ -128,6 +143,9 @@ export const UI_TRANSLATIONS = {
   te: {
     navigation: { language: "మెనూ భాష", chooseLanguage: "మెనూ భాషను ఎంచుకోండి", tableQr: "టేబుల్ QR", back: "నమూనా మెనూలు", categories: "మెనూ విభాగాలు" },
     menu: {
+    searchLabel: "మెనూలో వెతకండి", searchPlaceholder: "వంటకాలు, పదార్థాలు లేదా విభాగాలను వెతకండి",
+    clearSearch: "వెతుకులాటను తొలగించండి", searchEmpty: "వంటకాలు ఏవీ కనిపించలేదు. మరో పేరు లేదా పదార్థాన్ని ప్రయత్నించండి.",
+    searchCount: "{count} వంటకాలు కనిపించాయి",
       digital: "డిజిటల్ మెనూ", goodFood: "మంచి ఆహారం. మంచి అనుభూతులు.", menuOverline: "మీ కోసం తాజాగా తయారు చేయబడింది",
       explore: "మెనూను చూడండి", instruction: "నెమ్మదిగా ఎంచుకుని, మీ ఆర్డర్‌ను వెయిటర్‌కు తెలియజేయండి.",
       categoryOverline: "మా వంటగది నుంచి", littleSomething: "ఒక ప్రత్యేకమైనది",
@@ -153,6 +171,9 @@ export const UI_TRANSLATIONS = {
   kn: {
     navigation: { language: "ಮೆನು ಭಾಷೆ", chooseLanguage: "ಮೆನು ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ", tableQr: "ಟೇಬಲ್ QR", back: "ಮಾದರಿ ಮೆನುಗಳು", categories: "ಮೆನು ವಿಭಾಗಗಳು" },
     menu: {
+    searchLabel: "ಮೆನುವಿನಲ್ಲಿ ಹುಡುಕಿ", searchPlaceholder: "ತಿನಿಸುಗಳು, ಪದಾರ್ಥಗಳು ಅಥವಾ ವಿಭಾಗಗಳನ್ನು ಹುಡುಕಿ",
+    clearSearch: "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ", searchEmpty: "ಯಾವುದೇ ತಿನಿಸುಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಬೇರೆ ಹೆಸರು ಅಥವಾ ಪದಾರ್ಥವನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+    searchCount: "{count} ತಿನಿಸುಗಳು ಕಂಡುಬಂದಿವೆ",
       digital: "ಡಿಜಿಟಲ್ ಮೆನು", goodFood: "ರುಚಿಯಾದ ಊಟ. ಸಂತಸದ ಕ್ಷಣಗಳು.", menuOverline: "ನಿಮಗಾಗಿ ತಾಜಾವಾಗಿ ತಯಾರಿಸಲಾಗಿದೆ",
       explore: "ಮೆನು ನೋಡಿ", instruction: "ನಿಧಾನವಾಗಿ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಸರ್ವರ್‌ಗೆ ತಿಳಿಸಿ.",
       categoryOverline: "ನಮ್ಮ ಅಡುಗೆಮನೆಯಿಂದ", littleSomething: "ವಿಶೇಷವಾದದ್ದು",
@@ -178,6 +199,9 @@ export const UI_TRANSLATIONS = {
   ml: {
     navigation: { language: "മെനു ഭാഷ", chooseLanguage: "മെനു ഭാഷ തിരഞ്ഞെടുക്കുക", tableQr: "ടേബിൾ QR", back: "സാമ്പിൾ മെനുകൾ", categories: "മെനു വിഭാഗങ്ങൾ" },
     menu: {
+    searchLabel: "മെനുവിൽ തിരയുക", searchPlaceholder: "വിഭവങ്ങൾ, ചേരുവകൾ അല്ലെങ്കിൽ വിഭാഗങ്ങൾ തിരയുക",
+    clearSearch: "തിരച്ചിൽ മായ്ക്കുക", searchEmpty: "വിഭവങ്ങളൊന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു പേരോ ചേരുവയോ പരീക്ഷിക്കുക.",
+    searchCount: "{count} വിഭവങ്ങൾ കണ്ടെത്തി",
       digital: "ഡിജിറ്റൽ മെനു", goodFood: "നല്ല ഭക്ഷണം. നല്ല നിമിഷങ്ങൾ.", menuOverline: "നിങ്ങൾക്കായി പുതുതായി തയ്യാറാക്കിയത്",
       explore: "മെനു കാണുക", instruction: "സാവധാനം തിരഞ്ഞെടുത്ത് നിങ്ങളുടെ ഓർഡർ വെയിറ്ററോട് അറിയിക്കുക.",
       categoryOverline: "ഞങ്ങളുടെ അടുക്കളയിൽ നിന്ന്", littleSomething: "ഒരു പ്രത്യേക വിഭവം",
@@ -203,6 +227,9 @@ export const UI_TRANSLATIONS = {
   bn: {
     navigation: { language: "মেনুর ভাষা", chooseLanguage: "মেনুর ভাষা বেছে নিন", tableQr: "টেবিল QR", back: "নমুনা মেনু", categories: "মেনুর বিভাগ" },
     menu: {
+    searchLabel: "মেনু খুঁজুন", searchPlaceholder: "পদ, উপকরণ বা বিভাগ খুঁজুন",
+    clearSearch: "অনুসন্ধান মুছুন", searchEmpty: "কোনও পদ পাওয়া যায়নি। অন্য নাম বা উপকরণ দিয়ে চেষ্টা করুন।",
+    searchCount: "{count}টি পদ পাওয়া গেছে",
       digital: "ডিজিটাল মেনু", goodFood: "ভালো খাবার। সুন্দর সময়।", menuOverline: "আপনার জন্য সদ্য তৈরি",
       explore: "মেনু দেখুন", instruction: "সময় নিয়ে পছন্দ করুন এবং আপনার অর্ডারটি ওয়েটারকে জানান।",
       categoryOverline: "আমাদের রান্নাঘর থেকে", littleSomething: "বিশেষ কিছু",
@@ -228,6 +255,9 @@ export const UI_TRANSLATIONS = {
   pa: {
     navigation: { language: "ਮੇਨੂ ਦੀ ਭਾਸ਼ਾ", chooseLanguage: "ਮੇਨੂ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ", tableQr: "ਟੇਬਲ QR", back: "ਨਮੂਨਾ ਮੇਨੂ", categories: "ਮੇਨੂ ਦੇ ਭਾਗ" },
     menu: {
+    searchLabel: "ਮੀਨੂ ਖੋਜੋ", searchPlaceholder: "ਪਕਵਾਨ, ਸਮੱਗਰੀ ਜਾਂ ਸ਼੍ਰੇਣੀਆਂ ਖੋਜੋ",
+    clearSearch: "ਖੋਜ ਸਾਫ਼ ਕਰੋ", searchEmpty: "ਕੋਈ ਪਕਵਾਨ ਨਹੀਂ ਮਿਲਿਆ। ਹੋਰ ਨਾਮ ਜਾਂ ਸਮੱਗਰੀ ਅਜ਼ਮਾਓ।",
+    searchCount: "{count} ਪਕਵਾਨ ਮਿਲੇ",
       digital: "ਡਿਜ਼ਿਟਲ ਮੇਨੂ", goodFood: "ਵਧੀਆ ਖਾਣਾ। ਸੋਹਣੇ ਪਲ।", menuOverline: "ਤੁਹਾਡੇ ਲਈ ਤਾਜ਼ਾ ਤਿਆਰ",
       explore: "ਮੇਨੂ ਵੇਖੋ", instruction: "ਆਰਾਮ ਨਾਲ ਚੁਣੋ ਅਤੇ ਆਪਣਾ ਆਰਡਰ ਵੇਟਰ ਨੂੰ ਦੱਸੋ।",
       categoryOverline: "ਸਾਡੀ ਰਸੋਈ ਤੋਂ", littleSomething: "ਕੁਝ ਖ਼ਾਸ",
