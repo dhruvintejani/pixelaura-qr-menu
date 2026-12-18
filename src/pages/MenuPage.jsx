@@ -112,7 +112,7 @@ export default function MenuPage({ restaurant }) {
 
   return (
     <main className={`menu-app theme-${restaurant.theme}`}>
-      <Link className="back-to-samples" href="/"><ArrowLeft size={15} /> {copy.navigation.back}</Link>
+      <Link className="back-to-samples" to="/"><ArrowLeft size={15} /> {copy.navigation.back}</Link>
       <header className="menu-hero">
         <img className="menu-hero__image" src={restaurant.coverImage} alt="" fetchPriority="high" onError={(event) => { event.currentTarget.style.display = "none"; }} />
         <div className="menu-hero__veil" />
