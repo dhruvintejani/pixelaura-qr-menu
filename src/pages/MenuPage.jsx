@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { ArrowLeft, AtSign, MapPin, QrCode, Search, Utensils, X } from "lucide-react";
 import BrandMark from "../components/BrandMark";
 import CategoryNavigation from "../components/CategoryNavigation";
@@ -11,11 +11,9 @@ const THEME_COLORS = { cafe: "#f7f5ef", royal: "#f4f0e7", tiffin: "#f5f2e8" };
 const normalizeSearchText = (value) => String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
 
 export default function MenuPage({ restaurant }) {
-  const initialLanguage = restaurant.languages.includes(restaurant.regionalLanguage)
-    ? restaurant.regionalLanguage
-    : "en";
+  const initialLanguage = restaurant.languages.includes("en") ? "en" : restaurant.languages[0];
   const [language, setLanguage] = useState(initialLanguage);
-  const [activeCategory, setActiveCategory] = useState(restaurant.categories[0]?.id ?? "");
+  const [activeCategory, setActiveCategory] = useState("all");
   const [qrOpen, setQrOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [dietaryFilter, setDietaryFilter] = useState("all");
@@ -65,6 +63,10 @@ export default function MenuPage({ restaurant }) {
     [filteredCategories],
   );
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [restaurant.slug]);
+
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = `${restaurant.name} · Digital Menu`;
@@ -95,14 +97,17 @@ export default function MenuPage({ restaurant }) {
   }, [visibleCategories]);
 
   useEffect(() => {
-    if (visibleCategories.length && !visibleCategories.some((category) => category.id === activeCategory)) {
+    if (activeCategory !== "all" && visibleCategories.length && !visibleCategories.some((category) => category.id === activeCategory)) {
       setActiveCategory(visibleCategories[0].id);
     }
   }, [visibleCategories, activeCategory]);
 
   const scrollToCategory = useCallback((categoryId) => {
     setActiveCategory(categoryId);
-    document.getElementById(`menu-${categoryId}`)?.scrollIntoView({
+    const target = categoryId === "all"
+      ? document.getElementById("menu-intro")
+      : document.getElementById(`menu-${categoryId}`);
+    target?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
@@ -152,7 +157,7 @@ export default function MenuPage({ restaurant }) {
       />
 
       <div className="menu-content content-width">
-        <section className="menu-intro">
+        <section className="menu-intro" id="menu-intro">
           <div>
             <span className="eyebrow">{copy.menu.menuOverline}</span>
             <h2>{copy.menu.explore}<span>.</span></h2>
