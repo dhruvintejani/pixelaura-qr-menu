@@ -4,9 +4,8 @@ A reusable, mobile-first multilingual QR digital menu built with React, Vite and
 
 ## Included sample menus
 
-- `/cafe-aroma` — café menu in English, Hindi and Gujarati.
-- `/royal-dine` — restaurant menu in English, Hindi and Marathi, with 21 sample dishes.
 - `/cafe-aroma` — café menu in English, Hindi and Gujarati, with 20 sample dishes.
+- `/royal-dine` — restaurant menu in English, Hindi and Marathi, with 21 sample dishes.
 - `/` — sample menu selector.
 
 Each sample is explicitly labelled as a sample restaurant. The contact addresses use the reserved `.example` domain.
