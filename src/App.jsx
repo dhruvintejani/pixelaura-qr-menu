@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { restaurants } from "./data/restaurants";
 import MenuPage from "./pages/MenuPage";
 import ShowcasePage from "./pages/ShowcasePage";
@@ -14,9 +14,11 @@ function NotFoundPage() {
   );
 }
 
-export default function App() {
+function RouteContent() {
+  const location = useLocation();
   return (
-    <Routes>
+    <div className="route-transition" key={location.pathname}>
+      <Routes>
       <Route path="/" element={<ShowcasePage />} />
       {Object.values(restaurants).map((restaurant) => (
         <Route
@@ -26,6 +28,11 @@ export default function App() {
         />
       ))}
       <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+      </Routes>
+    </div>
   );
+}
+
+export default function App() {
+  return <RouteContent />;
 }
