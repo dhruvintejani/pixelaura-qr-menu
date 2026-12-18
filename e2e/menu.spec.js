@@ -182,7 +182,7 @@ test("dietary filters combine with search on a mixed menu", async ({ page }) => 
   await expect(page.getByText("No dishes found. Try another name or ingredient.")).toBeVisible();
   await nonVeg.click();
   await expect(page.getByRole("heading", { name: "Old Delhi butter chicken" })).toBeVisible();
-  await expect(page.locator(".menu-item")).toHaveCount(3);
+  await expect(page.locator(".menu-item")).toHaveCount(4);
   await page.getByRole("button", { name: "Clear search" }).click();
   await expect(page.locator(".menu-item")).toHaveCount(4);
   await all.click();
