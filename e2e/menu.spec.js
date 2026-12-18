@@ -219,7 +219,9 @@ test("sample menu navigation is client-side and supports browser history", async
   await page.goto("/");
   const initialNavigationCount = await page.evaluate(() => performance.getEntriesByType("navigation").length);
 
-  await page.locator(".sample-card").filter({ hasText: "Café Aroma" }).click();
+  const cafeCard = page.locator(".sample-card").filter({ hasText: "Café Aroma" });
+  await expect(cafeCard).toHaveAttribute("href", "/cafe-aroma");
+  await cafeCard.click();
   await expect(page).toHaveURL(/\/cafe-aroma$/);
   await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => performance.getEntriesByType("navigation").length)).toBe(initialNavigationCount);
@@ -230,7 +232,7 @@ test("sample menu navigation is client-side and supports browser history", async
   await expect.poll(() => page.evaluate(() => performance.getEntriesByType("navigation").length)).toBe(initialNavigationCount);
 
   await page.goForward();
-  await expect(page).toHaveURL(/\\/cafe-aroma$/);
+  await expect(page).toHaveURL(/\/cafe-aroma$/);
   await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL("/");
