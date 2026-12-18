@@ -45,6 +45,21 @@ test("the complete menu and QR interface has stored translations for all support
   }
 });
 
+test("both sample restaurants include logo artwork and a complete menu", async () => {
+  const expectedCounts = { "cafe-aroma": 20, "royal-dine": 21 };
+  for (const menu of menus) {
+    assert.ok(menu.items.length >= expectedCounts[menu.slug], `${menu.slug} needs its full sample menu`);
+    assert.match(menu.logoImage, /^\\/brand\\/.+\\.svg$/);
+    const logoPath = new URL(`../public${menu.logoImage}`, import.meta.url);
+    const logoSvg = await readFile(logoPath, "utf8");
+    assert.match(logoSvg, /<svg[ >]/);
+    assert.ok(logoSvg.includes("</svg>"));
+  }
+  const unavailable = menus.find((menu) => menu.slug === "cafe-aroma")
+    .items.find((item) => item.id === "almond-croissant");
+  assert.equal(unavailable?.available, false);
+});
+
 test("each sample restaurant has a unique permanent slug and three languages", () => {
   const seen = new Set();
   for (const menu of menus) {
