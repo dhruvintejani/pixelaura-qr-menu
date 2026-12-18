@@ -358,6 +358,97 @@
       "type": "veg",
       "bestseller": false,
       "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "flat-white",
+      "categoryId": "coffee",
+      "name": {
+        "en": "Silky flat white",
+        "hi": "सिल्की फ्लैट व्हाइट",
+        "gu": "સિલ્કી ફ્લેટ વ્હાઇટ"
+      },
+      "description": {
+        "en": "A balanced double ristretto with velvety microfoam and a delicate finish.",
+        "hi": "डबल रिस्ट्रेटो और मुलायम माइक्रोफोम के साथ संतुलित कॉफी।",
+        "gu": "ડબલ રિસ્ટ્રેટો અને મખમલી માઇક્રોફોમ સાથે સંતુલિત કોફી."
+      },
+      "price": 200,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "vanilla-cold-brew",
+      "categoryId": "coffee",
+      "name": {
+        "en": "Vanilla orange cold brew",
+        "hi": "वनीला ऑरेंज कोल्ड ब्रू",
+        "gu": "વનીલા ઓરેન્જ કોલ્ડ બ્રૂ"
+      },
+      "description": {
+        "en": "Slow-steeped coffee, a hint of vanilla and bright orange peel.",
+        "hi": "धीमी आँच पर तैयार कॉफी, वनीला और संतरे के छिलके की हल्की खुशबू।",
+        "gu": "ધીમે તૈયાર કરેલી કોફી, વનીલા અને નારંગીની છાલની હળવી સુગંધ."
+      },
+      "price": 220,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "almond-croissant",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Almond butter croissant",
+        "hi": "आल्मंड बटर क्रोइसाँ",
+        "gu": "આલ્મન્ડ બટર ક્રોસાં"
+      },
+      "description": {
+        "en": "A flaky, butter-layered pastry with toasted almonds and a light sugar finish.",
+        "hi": "मक्खन की परतों वाला कुरकुरा पेस्ट्री, भुने बादाम और हल्की मिठास के साथ।",
+        "gu": "માખણના પડવાળું કરકરું પેસ્ટ્રી, શેકેલા બદામ અને હળવી મીઠાશ સાથે."
+      },
+      "price": 185,
+      "type": "veg",
+      "bestseller": false,
+      "available": false,
+      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "mushroom-focaccia",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Roasted mushroom focaccia",
+        "hi": "रोस्टेड मशरूम फोकाचिया",
+        "gu": "રોસ્ટેડ મશરૂમ ફોકાચિયા"
+      },
+      "description": {
+        "en": "Roasted mushrooms, caramelised onion, rocket and whipped herb cheese.",
+        "hi": "भुने मशरूम, कैरामेलाइज़्ड प्याज़, रॉकेट पत्ते और हर्ब चीज़।",
+        "gu": "શેકેલા મશરૂમ, કેરામેલાઇઝ્ડ ડુંગળી, રોકેટ પાન અને હર્બ ચીઝ."
+      },
+      "price": 310,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "lemon-almond-loaf",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Lemon almond tea cake",
+        "hi": "लेमन आल्मंड टी केक",
+        "gu": "લેમન આલ્મન્ડ ટી કેક"
+      },
+      "description": {
+        "en": "A tender almond loaf with fresh lemon zest and a delicate citrus glaze.",
+        "hi": "ताज़े नींबू के छिलके और हल्की सिट्रस ग्लेज़ वाला नरम आल्मंड केक।",
+        "gu": "તાજા લીંબુની છાલ અને હળવા સાઇટ્રસ ગ્લેઝ સાથેનો નરમ બદામ કેક."
+      },
+      "price": 195,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=82"
     }
   ],
   "logoImage": "/brand/cafe-aroma.svg"
