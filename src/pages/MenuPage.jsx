@@ -6,6 +6,8 @@ import MenuItemCard from "../components/MenuItemCard";
 import QrModal from "../components/QrModal";
 import { getUiTranslations } from "../data/ui-translations";
 
+const THEME_COLORS = { cafe: "#f7f5ef", royal: "#f4f0e7", tiffin: "#f5f2e8" };
+
 export default function MenuPage({ restaurant }) {
   const initialLanguage = restaurant.languages.includes(restaurant.regionalLanguage)
     ? restaurant.regionalLanguage
@@ -28,7 +30,7 @@ export default function MenuPage({ restaurant }) {
     const description = document.querySelector('meta[name="description"]');
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (description) description.setAttribute("content", restaurant.tagline);
-    if (themeColor) themeColor.setAttribute("content", restaurant.theme === "royal" ? "#f4f0e7" : "#f7f5ef");
+    if (themeColor) themeColor.setAttribute("content", THEME_COLORS[restaurant.theme] || THEME_COLORS.cafe);
     return () => {
       document.documentElement.lang = "en";
       document.title = "PixelAura Menu";

@@ -59,6 +59,26 @@ test("Royal Dine loads its own branding and Marathi menu content", async ({ page
   expect(hasHorizontalOverflow).toBe(false);
 });
 
+test("Malar Tiffin House loads its own branding and Tamil menu content", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/malar-tiffin-house");
+  await expect(page.getByRole("heading", { name: "Malar Tiffin House", exact: true })).toBeVisible();
+  await expect(page.locator("main.menu-app")).toHaveClass(/theme-tiffin/);
+  const logo = page.locator(".menu-hero__identity .brand-mark__image");
+  await expect(logo).toHaveAttribute("alt", "Malar Tiffin House logo");
+  await expect(logo).toHaveAttribute("src", "/brand/malar-tiffin-house.svg");
+  await expect(page.getByRole("heading", { name: "இட்லி & வடை" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "நெய் பொடி மினி இட்லி" })).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Classic masala dosa" })).toBeVisible();
+  const hasHorizontalOverflow = await page.evaluate(() => (
+    document.documentElement.scrollWidth > window.innerWidth ||
+    document.body.scrollWidth > window.innerWidth
+  ));
+  expect(hasHorizontalOverflow).toBe(false);
+});
+
 test("restaurant QR opens, renders and downloads as a PNG", async ({ page }) => {
   await page.goto("/cafe-aroma");
   await page.locator(".qr-trigger").click();
@@ -131,8 +151,11 @@ test("sample selector shows complete menu sizes and restaurant identity", async 
 
   const cafeCard = page.locator(".sample-card").filter({ hasText: "Café Aroma" });
   const royalCard = page.locator(".sample-card").filter({ hasText: "Royal Dine" });
+  const tiffinCard = page.locator(".sample-card").filter({ hasText: "Malar Tiffin House" });
   await expect(cafeCard).toContainText("20 dishes");
   await expect(royalCard).toContainText("21 dishes");
+  await expect(tiffinCard).toContainText("21 dishes");
   await expect(cafeCard.locator(".brand-mark__image")).toHaveAttribute("alt", "Café Aroma logo");
   await expect(royalCard.locator(".brand-mark__image")).toHaveAttribute("alt", "Royal Dine logo");
+  await expect(tiffinCard.locator(".brand-mark__image")).toHaveAttribute("alt", "Malar Tiffin House logo");
 });

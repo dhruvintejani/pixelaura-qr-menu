@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { REQUIRED_MENU_LANGUAGES, SUPPORTED_REGIONAL_LANGUAGES } from "../src/data/languages.js";
 import { UI_TRANSLATIONS } from "../src/data/ui-translations.js";
 
-const slugs = ["cafe-aroma", "royal-dine"];
+const slugs = ["cafe-aroma", "royal-dine", "malar-tiffin-house"];
 const menus = await Promise.all(slugs.map(async (slug) => {
   const raw = await readFile(new URL(`../src/data/restaurants/${slug}.json`, import.meta.url), "utf8");
   return JSON.parse(raw);
@@ -45,8 +45,8 @@ test("the complete menu and QR interface has stored translations for all support
   }
 });
 
-test("both sample restaurants include logo artwork and a complete menu", async () => {
-  const expectedCounts = { "cafe-aroma": 20, "royal-dine": 21 };
+test("all sample restaurants include logo artwork and a complete menu", async () => {
+  const expectedCounts = { "cafe-aroma": 20, "royal-dine": 21, "malar-tiffin-house": 21 };
   for (const menu of menus) {
     assert.ok(menu.items.length >= expectedCounts[menu.slug], `${menu.slug} needs its full sample menu`);
     assert.ok(menu.logoImage.startsWith("/brand/") && menu.logoImage.endsWith(".svg"));

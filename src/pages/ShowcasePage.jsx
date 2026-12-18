@@ -19,7 +19,7 @@ export default function ShowcasePage() {
         <div className="showcase-hero__copy">
           <span className="eyebrow showcase-hero__eyebrow"><span /> DIGITAL MENUS, BEAUTIFULLY DONE</span>
           <h1>Good food deserves<br /><em>a beautiful menu.</em></h1>
-          <p>Thoughtful digital menus for the places we love to return to. Explore a couple of sample experiences, made for the table.</p>
+          <p>Thoughtful digital menus for the places we love to return to. Explore three sample experiences, made for the table.</p>
           <a href="#sample-menus" className="showcase-hero__link">Explore the menus <span><ArrowUpRight size={17} /></span></a>
         </div>
         <div className="showcase-hero__visual">
@@ -31,13 +31,13 @@ export default function ShowcasePage() {
           </div>
           <div className="showcase-stamp"><Coffee size={19} /><span>MADE FOR<br />GOOD TASTE</span></div>
         </div>
-        <div className="showcase-hero__index"><span>01</span> / 02</div>
+        <div className="showcase-hero__index"><span>01</span> / {String(samples.length).padStart(2, "0")}</div>
       </section>
 
       <section id="sample-menus" className="sample-section">
         <div className="sample-section__heading">
           <div><span className="eyebrow">THE SAMPLE COLLECTION</span><h2>Choose your table.</h2></div>
-          <p>Two distinct styles. Three languages each.<br />One simple, beautiful menu experience.</p>
+          <p>Three distinct styles. Three languages each.<br />One simple, beautiful menu experience.</p>
         </div>
         <div className="sample-grid">
           {samples.map((restaurant, index) => (

@@ -1,0 +1,485 @@
+{
+  "slug": "malar-tiffin-house",
+  "name": "Malar Tiffin House",
+  "descriptor": "South Indian tiffin, served fresh",
+  "tagline": "A little warmth in every idli, dosa & filter coffee.",
+  "city": "Chennai, Tamil Nadu",
+  "address": "Sample location · Adyar, Chennai",
+  "email": "vanakkam@malartiffin.example",
+  "logoText": "MT",
+  "logoImage": "/brand/malar-tiffin-house.svg",
+  "theme": "tiffin",
+  "sampleLabel": "Sample tiffin house",
+  "regionalLanguage": "ta",
+  "languages": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "coverImage": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=2000&q=85",
+  "languageNames": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்"
+  },
+  "categories": [
+    {
+      "id": "idli-vada",
+      "name": {
+        "en": "Idli & vada",
+        "hi": "इडली और वडा",
+        "ta": "இட்லி & வடை"
+      },
+      "description": {
+        "en": "Soft steamed favourites and crisp lentil classics.",
+        "hi": "भाप में पके नरम व्यंजन और कुरकुरे दाल के पकवान।",
+        "ta": "மென்மையான இட்லி வகைகளும் மொறுமொறுப்பான உளுந்து வடைகளும்."
+      }
+    },
+    {
+      "id": "dosa",
+      "name": {
+        "en": "Dosa corner",
+        "hi": "डोसा कॉर्नर",
+        "ta": "தோசை வகைகள்"
+      },
+      "description": {
+        "en": "Golden, freshly made dosas with house chutneys.",
+        "hi": "ताज़े बने सुनहरे डोसे, घर की चटनियों के साथ।",
+        "ta": "புதிதாகச் சுட்ட பொன்னிற தோசைகள், வீட்டுச் சட்னிகளுடன்."
+      }
+    },
+    {
+      "id": "rice-meals",
+      "name": {
+        "en": "Rice & meals",
+        "hi": "चावल और भोजन",
+        "ta": "சாதம் & சாப்பாடு"
+      },
+      "description": {
+        "en": "Comforting South Indian rice plates and mini meals.",
+        "hi": "सुकून देने वाले दक्षिण भारतीय चावल और मिनी मील्स।",
+        "ta": "சுவையான தென்னிந்திய சாத வகைகளும் மினி சாப்பாடும்."
+      }
+    },
+    {
+      "id": "snacks",
+      "name": {
+        "en": "Evening tiffin",
+        "hi": "शाम का नाश्ता",
+        "ta": "மாலை சிற்றுண்டி"
+      },
+      "description": {
+        "en": "Small savoury bites, made for sharing.",
+        "hi": "साथ बाँटने के लिए बने स्वादिष्ट छोटे नाश्ते।",
+        "ta": "பகிர்ந்து சுவைக்க ஏற்ற சிறிய காரச் சிற்றுண்டிகள்."
+      }
+    },
+    {
+      "id": "beverages",
+      "name": {
+        "en": "Coffee & coolers",
+        "hi": "कॉफी और ठंडे पेय",
+        "ta": "காபி & குளிர்பானங்கள்"
+      },
+      "description": {
+        "en": "Proper filter coffee and refreshing local favourites.",
+        "hi": "असली फ़िल्टर कॉफी और ताज़गी भरे स्थानीय पेय।",
+        "ta": "நறுமண ஃபில்டர் காபியும் புத்துணர்ச்சியூட்டும் உள்ளூர் பானங்களும்."
+      }
+    },
+    {
+      "id": "sweets",
+      "name": {
+        "en": "Traditional sweets",
+        "hi": "पारंपरिक मिठाइयाँ",
+        "ta": "பாரம்பரிய இனிப்புகள்"
+      },
+      "description": {
+        "en": "A little sweetness to round off your meal.",
+        "hi": "भोजन के अंत में थोड़ी पारंपरिक मिठास।",
+        "ta": "உணவை நிறைவு செய்யச் சிறிது பாரம்பரிய இனிப்பு."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "soft-idli",
+      "categoryId": "idli-vada",
+      "name": {
+        "en": "Soft idli & sambar",
+        "hi": "नरम इडली और सांभर",
+        "ta": "மென்மையான இட்லி & சாம்பார்"
+      },
+      "description": {
+        "en": "Steamed rice-and-lentil cakes with house sambar and coconut chutney.",
+        "hi": "भाप में पकी चावल-दाल की नरम इडली, घर के सांभर और नारियल की चटनी के साथ।",
+        "ta": "ஆவியில் வேகவைத்த மென்மையான இட்லி, வீட்டுச் சாம்பார் மற்றும் தேங்காய் சட்னியுடன்."
+      },
+      "price": 70,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "ghee-podi-idli",
+      "categoryId": "idli-vada",
+      "name": {
+        "en": "Ghee podi mini idli",
+        "hi": "घी पोडी मिनी इडली",
+        "ta": "நெய் பொடி மினி இட்லி"
+      },
+      "description": {
+        "en": "Bite-sized idlis tossed with fragrant podi and warm ghee.",
+        "hi": "छोटी इडलियों पर खुशबूदार पोडी मसाला और गरम घी की परत।",
+        "ta": "சிறிய இட்லிகளில் மணமான பொடியும் சூடான நெய்யும் கலந்து."
+      },
+      "price": 135,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "medu-vada",
+      "categoryId": "idli-vada",
+      "name": {
+        "en": "Medu vada",
+        "hi": "मेदु वडा",
+        "ta": "மெது வடை"
+      },
+      "description": {
+        "en": "Crisp lentil fritters with a soft centre, served with chutney.",
+        "hi": "बाहर से कुरकुरे और अंदर से नरम दाल के वड़े, चटनी के साथ।",
+        "ta": "வெளியே மொறுமொறுப்பாகவும் உள்ளே மென்மையாகவும் இருக்கும் உளுந்து வடை, சட்னியுடன்."
+      },
+      "price": 85,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "sambar-vada",
+      "categoryId": "idli-vada",
+      "name": {
+        "en": "Sambar vada",
+        "hi": "सांभर वडा",
+        "ta": "சாம்பார் வடை"
+      },
+      "description": {
+        "en": "Golden lentil vadas soaked in fragrant vegetable sambar.",
+        "hi": "खुशबूदार सब्ज़ियों वाले सांभर में डूबे सुनहरे दाल के वड़े।",
+        "ta": "மணமான காய்கறிச் சாம்பாரில் ஊறவைத்த பொன்னிற உளுந்து வடைகள்."
+      },
+      "price": 100,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "masala-dosa",
+      "categoryId": "dosa",
+      "name": {
+        "en": "Classic masala dosa",
+        "hi": "क्लासिक मसाला डोसा",
+        "ta": "கிளாசிக் மசாலா தோசை"
+      },
+      "description": {
+        "en": "A crisp fermented rice crepe filled with spiced potato masala.",
+        "hi": "मसालेदार आलू के भरावन से भरा कुरकुरा चावल-दाल का डोसा।",
+        "ta": "மசாலா உருளைக்கிழங்கு பூரணம் நிரப்பிய மொறுமொறுப்பான அரிசி-உளுந்து தோசை."
+      },
+      "price": 155,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "ghee-roast",
+      "categoryId": "dosa",
+      "name": {
+        "en": "Ghee roast dosa",
+        "hi": "घी रोस्ट डोसा",
+        "ta": "நெய் ரோஸ்ட் தோசை"
+      },
+      "description": {
+        "en": "Paper-thin dosa, roasted golden and finished with house ghee.",
+        "hi": "पतला, सुनहरा डोसा जिसे घर के घी से तैयार किया गया है।",
+        "ta": "மெல்லிய பொன்னிற தோசை, வீட்டுச் சுத்த நெய்யுடன் வறுத்து வழங்கப்படுகிறது."
+      },
+      "price": 165,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "mysore-masala",
+      "categoryId": "dosa",
+      "name": {
+        "en": "Mysore masala dosa",
+        "hi": "मैसूर मसाला डोसा",
+        "ta": "மைசூர் மசாலா தோசை"
+      },
+      "description": {
+        "en": "Golden dosa layered with house red chutney and potato masala.",
+        "hi": "घर की लाल चटनी और आलू मसाले की परत वाला सुनहरा डोसा।",
+        "ta": "வீட்டுத் தயாரிப்பு சிவப்பு சட்னி மற்றும் உருளைக்கிழங்கு மசாலா தடவிய பொன்னிற தோசை."
+      },
+      "price": 185,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "rava-onion",
+      "categoryId": "dosa",
+      "name": {
+        "en": "Rava onion dosa",
+        "hi": "रवा प्याज़ डोसा",
+        "ta": "ரவை வெங்காய தோசை"
+      },
+      "description": {
+        "en": "Crisp semolina dosa with onion, pepper and curry leaves.",
+        "hi": "प्याज़, काली मिर्च और करी पत्ते वाला कुरकुरा रवा डोसा।",
+        "ta": "வெங்காயம், மிளகு, கறிவேப்பிலை சேர்த்த மொறுமொறுப்பான ரவை தோசை."
+      },
+      "price": 180,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "mini-meals",
+      "categoryId": "rice-meals",
+      "name": {
+        "en": "South Indian mini meals",
+        "hi": "साउथ इंडियन मिनी मील्स",
+        "ta": "தென்னிந்திய மினி சாப்பாடு"
+      },
+      "description": {
+        "en": "A homely selection of rice, sambar, kootu, poriyal, rasam and curd.",
+        "hi": "चावल, सांभर, कूटू, पोरियल, रसम और दही का घरेलू भोजन।",
+        "ta": "சாதம், சாம்பார், கூட்டு, பொரியல், ரசம், தயிர் ஆகியவற்றுடன் வழங்கப்படும் வீட்டுச் சுவை மினி சாப்பாடு."
+      },
+      "price": 230,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "curd-rice",
+      "categoryId": "rice-meals",
+      "name": {
+        "en": "Temple-style curd rice",
+        "hi": "मंदिर शैली दही चावल",
+        "ta": "கோவில் பாணி தயிர் சாதம்"
+      },
+      "description": {
+        "en": "Cool curd rice tempered with mustard, curry leaves and ginger.",
+        "hi": "राई, करी पत्ते और अदरक के तड़के वाला ठंडा दही चावल।",
+        "ta": "கடுகு, கறிவேப்பிலை, இஞ்சி தாளிப்புடன் குளிர்ச்சியான தயிர் சாதம்."
+      },
+      "price": 125,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "lemon-rice",
+      "categoryId": "rice-meals",
+      "name": {
+        "en": "Classic lemon rice",
+        "hi": "क्लासिक नींबू चावल",
+        "ta": "எலுமிச்சை சாதம்"
+      },
+      "description": {
+        "en": "Fluffy rice tempered with lemon, turmeric, peanuts and curry leaves.",
+        "hi": "नींबू, हल्दी, मूंगफली और करी पत्ते के तड़के वाला चावल।",
+        "ta": "எலுமிச்சை, மஞ்சள், வேர்க்கடலை, கறிவேப்பிலை தாளித்த சுவையான சாதம்."
+      },
+      "price": 135,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "sambar-rice",
+      "categoryId": "rice-meals",
+      "name": {
+        "en": "Sambar rice",
+        "hi": "सांभर चावल",
+        "ta": "சாம்பார் சாதம்"
+      },
+      "description": {
+        "en": "Comforting rice simmered with lentils, vegetables and house sambar spice.",
+        "hi": "दाल, सब्ज़ियों और घर के सांभर मसाले के साथ पका चावल।",
+        "ta": "பருப்பு, காய்கறிகள், வீட்டுச் சாம்பார் பொடி சேர்த்துச் சமைத்த நிறைவான சாதம்."
+      },
+      "price": 145,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "kuzhi-paniyaram",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Kuzhi paniyaram",
+        "hi": "कुझी पनियारम",
+        "ta": "குழி பணியாரம்"
+      },
+      "description": {
+        "en": "Crisp-edged rice and lentil bites with onion, chilli and curry leaves.",
+        "hi": "प्याज़, मिर्च और करी पत्ते वाले कुरकुरे चावल-दाल के पनियारम।",
+        "ta": "வெங்காயம், மிளகாய், கறிவேப்பிலை சேர்த்த விளிம்பில் மொறுமொறுப்பான அரிசி-உளுந்து பணியாரம்."
+      },
+      "price": 140,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "onion-pakoda",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Onion pakoda",
+        "hi": "प्याज़ पकौड़ा",
+        "ta": "வெங்காய பகோடா"
+      },
+      "description": {
+        "en": "Thinly sliced onions in a crisp gram-flour coating with herbs.",
+        "hi": "बेसन और हर्ब्स की कुरकुरी परत में लिपटे प्याज़ के टुकड़े।",
+        "ta": "கடலை மாவு, மூலிகைகள் சேர்த்து மொறுமொறுப்பாகப் பொரித்த வெங்காயம்."
+      },
+      "price": 115,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "channa-sundal",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Channa sundal",
+        "hi": "चना सुंडल",
+        "ta": "கொண்டைக்கடலை சுண்டல்"
+      },
+      "description": {
+        "en": "Tender chickpeas tossed with coconut, mustard and curry leaves.",
+        "hi": "नारियल, राई और करी पत्ते के साथ मिलाए नरम चने।",
+        "ta": "தேங்காய், கடுகு, கறிவேப்பிலை சேர்த்த மென்மையான கொண்டைக்கடலை."
+      },
+      "price": 95,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "filter-coffee",
+      "categoryId": "beverages",
+      "name": {
+        "en": "South Indian filter coffee",
+        "hi": "साउथ इंडियन फ़िल्टर कॉफी",
+        "ta": "தென்னிந்திய ஃபில்டர் காபி"
+      },
+      "description": {
+        "en": "Strong, aromatic coffee brewed slowly and finished with hot milk.",
+        "hi": "धीरे-धीरे तैयार की गई गाढ़ी, खुशबूदार कॉफी और गरम दूध।",
+        "ta": "மெதுவாக வடித்த அடர்த்தியான நறுமணக் காபி, சூடான பாலுடன்."
+      },
+      "price": 70,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "neer-mor",
+      "categoryId": "beverages",
+      "name": {
+        "en": "Neer mor",
+        "hi": "मसालेदार छाछ",
+        "ta": "நீர்மோர்"
+      },
+      "description": {
+        "en": "A cooling buttermilk drink with ginger, green chilli and curry leaves.",
+        "hi": "अदरक, हरी मिर्च और करी पत्ते वाली ठंडी छाछ।",
+        "ta": "இஞ்சி, பச்சை மிளகாய், கறிவேப்பிலை சேர்த்த புத்துணர்ச்சியான மோர்."
+      },
+      "price": 50,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "badam-milk",
+      "categoryId": "beverages",
+      "name": {
+        "en": "Chilled badam milk",
+        "hi": "ठंडा बादाम दूध",
+        "ta": "குளிர்ந்த பாதாம் பால்"
+      },
+      "description": {
+        "en": "Chilled milk blended with almonds, saffron and a touch of cardamom.",
+        "hi": "बादाम, केसर और इलायची के स्वाद वाला ठंडा दूध।",
+        "ta": "பாதாம், குங்குமப்பூ, ஏலக்காய் மணத்துடன் குளிர்ச்சியாக வழங்கப்படும் பால்."
+      },
+      "price": 100,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1542990253-0b8be7c9c6c8?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "sakkarai-pongal",
+      "categoryId": "sweets",
+      "name": {
+        "en": "Sakkarai pongal",
+        "hi": "सक्करै पोंगल",
+        "ta": "சர்க்கரை பொங்கல்"
+      },
+      "description": {
+        "en": "A warm rice and lentil sweet with jaggery, ghee and cashews.",
+        "hi": "गुड़, घी और काजू के साथ बना गरम चावल-दाल का मीठा व्यंजन।",
+        "ta": "வெல்லம், நெய், முந்திரி சேர்த்து தயாரித்த சூடான அரிசி-பருப்பு இனிப்பு."
+      },
+      "price": 105,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1666190094954-4bdc5ad5b98e?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "kesari-bath",
+      "categoryId": "sweets",
+      "name": {
+        "en": "Kesari bath",
+        "hi": "केसरी बाथ",
+        "ta": "கேசரி"
+      },
+      "description": {
+        "en": "Soft semolina pudding scented with saffron and roasted cashews.",
+        "hi": "केसर और भुने काजू की खुशबू वाला मुलायम सूजी हलवा।",
+        "ta": "குங்குமப்பூ, வறுத்த முந்திரி மணத்துடன் தயாரித்த மென்மையான ரவை இனிப்பு."
+      },
+      "price": 95,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1666190094954-4bdc5ad5b98e?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "paal-payasam",
+      "categoryId": "sweets",
+      "name": {
+        "en": "Paal payasam",
+        "hi": "दूध पायसम",
+        "ta": "பால் பாயசம்"
+      },
+      "description": {
+        "en": "Slow-simmered milk pudding with rice, cardamom and nuts.",
+        "hi": "चावल, इलायची और मेवों के साथ धीमी आँच पर बनी दूध की खीर।",
+        "ta": "அரிசி, ஏலக்காய், முந்திரி சேர்த்து மெதுவாகக் காய்ச்சிய பால் பாயசம்."
+      },
+      "price": 115,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1542990253-0b8be7c9c6c8?auto=format&fit=crop&w=900&q=82"
+    }
+  ]
+}

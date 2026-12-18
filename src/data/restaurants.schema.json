@@ -61,7 +61,8 @@
       "type": "string",
       "enum": [
         "cafe",
-        "royal"
+        "royal",
+        "tiffin"
       ]
     },
     "sampleLabel": {
