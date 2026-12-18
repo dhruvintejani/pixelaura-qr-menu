@@ -129,7 +129,7 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
     try {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
-      canvas.height = 1350;
+      canvas.height = 1620;
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Canvas is unavailable");
       const menuFont = menuFonts[language] || menuFonts.en;
@@ -146,14 +146,14 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
 
       context.strokeStyle = restaurant.theme === "royal" ? "#c9a66f" : "#d2c4a5";
       context.lineWidth = 3;
-      roundedRect(context, 38, 38, 1004, 1274, 28);
+      roundedRect(context, 38, 38, 1004, 1544, 28);
       context.stroke();
 
       context.textAlign = "center";
       context.fillStyle = "#e4d3b1";
       context.font = "600 25px Manrope, Arial, sans-serif";
       context.letterSpacing = "6px";
-      context.fillText(copy.cardEyebrow, 540, 120, 920);
+      context.fillText(copy.cardEyebrow, 540, 145, 920);
 
       const qrImage = new Image();
       qrImage.src = qrData;
@@ -171,28 +171,28 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
           image.src = restaurant.logoImage;
         });
       }
-      if (logoImage) context.drawImage(logoImage, 502, 158, 76, 76);
+      if (logoImage) context.drawImage(logoImage, 502, 184, 76, 76);
 
       context.fillStyle = "#fffaf0";
       context.font = "600 78px Georgia, serif";
       context.letterSpacing = "0px";
-      context.fillText(restaurant.name, 540, 290, 900);
+      context.fillText(restaurant.name, 540, 348, 900);
 
       context.fillStyle = "#e4d3b1";
       context.font = `500 30px "${menuFont}", sans-serif`;
-      context.fillText(copy.cardScan, 540, 352, 920);
+      context.fillText(copy.cardScan, 540, 422, 920);
 
       context.fillStyle = "#ffffff";
-      roundedRect(context, 180, 395, 720, 720, 28);
+      roundedRect(context, 180, 474, 720, 864, 28);
       context.fill();
-      context.drawImage(qrImage, 210, 425, 660, 660);
+      context.drawImage(qrImage, 210, 576, 660, 660);
 
       context.fillStyle = "#fffaf0";
       context.font = `500 31px "${menuFont}", sans-serif`;
-      context.fillText(copy.camera, 540, 1190, 920);
+      context.fillText(copy.camera, 540, 1428, 920);
       context.fillStyle = "#e4d3b1";
       context.font = "500 23px Manrope, Arial, sans-serif";
-      context.fillText(copy.cardFooter, 540, 1250, 960);
+      context.fillText(copy.cardFooter, 540, 1500, 960);
 
       downloadDataUrl(canvas.toDataURL("image/png"), `${restaurant.slug}-qr-table-card.png`);
     } catch {
