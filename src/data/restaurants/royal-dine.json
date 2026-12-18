@@ -1,0 +1,363 @@
+{
+  "slug": "royal-dine",
+  "name": "Royal Dine",
+  "descriptor": "An Indian dining experience",
+  "tagline": "A little ceremony in every course.",
+  "city": "Ahmedabad, Gujarat",
+  "address": "Sample location · C.G. Road, Ahmedabad",
+  "email": "welcome@royaldine.example",
+  "logoText": "RD",
+  "theme": "royal",
+  "sampleLabel": "Sample restaurant",
+  "regionalLanguage": "mr",
+  "languages": [
+    "en",
+    "hi",
+    "mr"
+  ],
+  "coverImage": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85",
+  "languageNames": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "mr": "मराठी"
+  },
+  "categories": [
+    {
+      "id": "starters",
+      "name": {
+        "en": "Starters",
+        "hi": "शुरुआती व्यंजन",
+        "mr": "सुरुवातीचे पदार्थ"
+      },
+      "description": {
+        "en": "A thoughtful beginning to the table.",
+        "hi": "खाने की एक शानदार शुरुआत।",
+        "mr": "जेवणाची एक सुंदर सुरुवात."
+      }
+    },
+    {
+      "id": "mains",
+      "name": {
+        "en": "Main course",
+        "hi": "मुख्य व्यंजन",
+        "mr": "मुख्य पदार्थ"
+      },
+      "description": {
+        "en": "Slow-cooked favourites and rich gravies.",
+        "hi": "धीमी आँच पर बने पसंदीदा व्यंजन और गाढ़ी ग्रेवी।",
+        "mr": "मंद आचेवर शिजवलेले खास पदार्थ आणि स्वादिष्ट रस्सा."
+      }
+    },
+    {
+      "id": "breads",
+      "name": {
+        "en": "Breads",
+        "hi": "रोटियाँ",
+        "mr": "पोळ्या आणि भाकरी"
+      },
+      "description": {
+        "en": "Fresh from the tandoor.",
+        "hi": "तंदूर से ताज़ा।",
+        "mr": "तंदूरमधून गरमागरम."
+      }
+    },
+    {
+      "id": "rice",
+      "name": {
+        "en": "Rice & biryani",
+        "hi": "चावल और बिरयानी",
+        "mr": "भात आणि बिर्याणी"
+      },
+      "description": {
+        "en": "Fragrant rice, layered with flavour.",
+        "hi": "खुशबूदार चावल, स्वाद की परतों के साथ।",
+        "mr": "सुगंधी भात आणि चवींचे सुंदर थर."
+      }
+    },
+    {
+      "id": "desserts",
+      "name": {
+        "en": "Desserts",
+        "hi": "मिठाइयाँ",
+        "mr": "मिष्टान्न"
+      },
+      "description": {
+        "en": "Traditional sweetness to finish.",
+        "hi": "अंत में पारंपरिक मिठास।",
+        "mr": "शेवटी पारंपरिक गोडवा."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "paneer-tikka",
+      "categoryId": "starters",
+      "name": {
+        "en": "Tandoori paneer tikka",
+        "hi": "तंदूरी पनीर टिक्का",
+        "mr": "तंदुरी पनीर टिक्का"
+      },
+      "description": {
+        "en": "Paneer marinated in hung curd, spices and charred in the tandoor.",
+        "hi": "दही और मसालों में मैरीनेट किया पनीर, तंदूर में सुनहरा सिक्का हुआ।",
+        "mr": "दही आणि मसाल्यांत मुरवलेले पनीर तंदूरमध्ये भाजलेले."
+      },
+      "price": 345,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "veg-seekh",
+      "categoryId": "starters",
+      "name": {
+        "en": "Garden vegetable seekh",
+        "hi": "गार्डन वेजिटेबल सीख",
+        "mr": "गार्डन व्हेजिटेबल सीख"
+      },
+      "description": {
+        "en": "Seasonal vegetables, fresh herbs and warming spices, grilled on skewers.",
+        "hi": "मौसमी सब्ज़ियाँ, ताज़ी हर्ब्स और खुशबूदार मसाले, सीख पर ग्रिल किए हुए।",
+        "mr": "हंगामी भाज्या, ताज्या औषधी वनस्पती आणि मसाले, सळईवर भाजलेले."
+      },
+      "price": 295,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "chicken-tikka",
+      "categoryId": "starters",
+      "name": {
+        "en": "Murgh malai tikka",
+        "hi": "मुर्ग मलाई टिक्का",
+        "mr": "मुर्ग मलाई टिक्का"
+      },
+      "description": {
+        "en": "Tender chicken with cream, mild spices and a gentle tandoor char.",
+        "hi": "क्रीम और हल्के मसालों में मैरीनेट किया नरम चिकन, तंदूर में पका हुआ।",
+        "mr": "क्रीम आणि सौम्य मसाल्यांत मुरवलेले मऊ चिकन तंदूरमध्ये भाजलेले."
+      },
+      "price": 425,
+      "type": "nonveg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "paneer-lababdar",
+      "categoryId": "mains",
+      "name": {
+        "en": "Paneer lababdar",
+        "hi": "पनीर लबाबदार",
+        "mr": "पनीर लबाबदार"
+      },
+      "description": {
+        "en": "Soft paneer in a rich tomato, cashew and aromatic spice gravy.",
+        "hi": "टमाटर, काजू और खुशबूदार मसालों की गाढ़ी ग्रेवी में नरम पनीर।",
+        "mr": "टोमॅटो, काजू आणि सुगंधी मसाल्यांच्या दाट रस्स्यातील मऊ पनीर."
+      },
+      "price": 385,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "dal-makhani",
+      "categoryId": "mains",
+      "name": {
+        "en": "Dum-style dal makhani",
+        "hi": "दम वाली दाल मखनी",
+        "mr": "दम स्टाईल दाल मखनी"
+      },
+      "description": {
+        "en": "Black lentils simmered overnight with butter and a touch of cream.",
+        "hi": "रातभर धीमी आँच पर पकी उड़द दाल, मक्खन और हल्की क्रीम के साथ।",
+        "mr": "रात्रभर मंद आचेवर शिजवलेली उडीद डाळ, लोणी आणि थोड्या क्रीमसह."
+      },
+      "price": 340,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "butter-chicken",
+      "categoryId": "mains",
+      "name": {
+        "en": "Old Delhi butter chicken",
+        "hi": "ओल्ड दिल्ली बटर चिकन",
+        "mr": "ओल्ड दिल्ली बटर चिकन"
+      },
+      "description": {
+        "en": "Tandoor-kissed chicken in a silky tomato and butter sauce.",
+        "hi": "तंदूर में पका चिकन, मुलायम टमाटर और मक्खन की ग्रेवी में।",
+        "mr": "तंदूरमध्ये भाजलेले चिकन, मऊ टोमॅटो आणि लोण्याच्या रस्स्यात."
+      },
+      "price": 465,
+      "type": "nonveg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "butter-naan",
+      "categoryId": "breads",
+      "name": {
+        "en": "Butter naan",
+        "hi": "बटर नान",
+        "mr": "बटर नान"
+      },
+      "description": {
+        "en": "Soft, blistered naan brushed with cultured butter.",
+        "hi": "मुलायम, तंदूर में पका नान, मक्खन की परत के साथ।",
+        "mr": "मऊ, तंदूरमध्ये भाजलेला नान, लोण्याचा थर लावून."
+      },
+      "price": 75,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1600628422019-1c6b5b9e8e1d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "garlic-naan",
+      "categoryId": "breads",
+      "name": {
+        "en": "Garlic coriander naan",
+        "hi": "गार्लिक धनिया नान",
+        "mr": "लसूण कोथिंबीर नान"
+      },
+      "description": {
+        "en": "Tandoor-baked naan with roasted garlic and fresh coriander.",
+        "hi": "भुने लहसुन और ताज़े धनिये के साथ तंदूर में पका नान।",
+        "mr": "भाजलेला लसूण आणि ताज्या कोथिंबिरीसह तंदूरमध्ये भाजलेला नान."
+      },
+      "price": 95,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1574653853027-5d3ac2c9c2ec?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "tandoori-roti",
+      "categoryId": "breads",
+      "name": {
+        "en": "Whole-wheat tandoori roti",
+        "hi": "आटे की तंदूरी रोटी",
+        "mr": "गव्हाची तंदुरी पोळी"
+      },
+      "description": {
+        "en": "Classic whole-wheat roti baked fresh in the clay oven.",
+        "hi": "मिट्टी के तंदूर में ताज़ा बनी पारंपरिक गेहूँ की रोटी।",
+        "mr": "मातीच्या तंदूरमध्ये ताजी भाजलेली पारंपरिक गव्हाची पोळी."
+      },
+      "price": 45,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "veg-dum-biryani",
+      "categoryId": "rice",
+      "name": {
+        "en": "Hyderabadi vegetable dum biryani",
+        "hi": "हैदराबादी वेज दम बिरयानी",
+        "mr": "हैदराबादी व्हेज दम बिर्याणी"
+      },
+      "description": {
+        "en": "Fragrant basmati layered with vegetables, saffron and fried onions.",
+        "hi": "सब्ज़ियों, केसर और तले प्याज़ की परतों वाली खुशबूदार बासमती।",
+        "mr": "भाज्या, केशर आणि तळलेल्या कांद्याच्या थरांसह सुगंधी बासमती."
+      },
+      "price": 365,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "chicken-biryani",
+      "categoryId": "rice",
+      "name": {
+        "en": "Chicken dum biryani",
+        "hi": "चिकन दम बिरयानी",
+        "mr": "चिकन दम बिर्याणी"
+      },
+      "description": {
+        "en": "Aromatic basmati and tender chicken, sealed and slow-cooked.",
+        "hi": "खुशबूदार बासमती और नरम चिकन, दम पर धीमी आँच में पका हुआ।",
+        "mr": "सुगंधी बासमती आणि मऊ चिकन, दम पद्धतीने मंद आचेवर शिजवलेले."
+      },
+      "price": 425,
+      "type": "nonveg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "jeera-rice",
+      "categoryId": "rice",
+      "name": {
+        "en": "Jeera rice",
+        "hi": "जीरा राइस",
+        "mr": "जिरा भात"
+      },
+      "description": {
+        "en": "Steamed basmati tossed gently with cumin and clarified butter.",
+        "hi": "जीरा और घी के साथ हल्का भुना हुआ स्टीम्ड बासमती चावल।",
+        "mr": "जिरे आणि तुपासह हलके परतलेला वाफवलेला बासमती भात."
+      },
+      "price": 210,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "gulab-jamun",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Warm gulab jamun",
+        "hi": "गरम गुलाब जामुन",
+        "mr": "गरम गुलाबजाम"
+      },
+      "description": {
+        "en": "Soft khoya dumplings in fragrant cardamom and rose syrup.",
+        "hi": "इलायची और गुलाब की खुशबू वाली चाशनी में नरम खोया के गोले।",
+        "mr": "वेलची आणि गुलाबाच्या सुगंधी पाकातील मऊ खव्याचे गोळे."
+      },
+      "price": 145,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1666190094954-4bdc5ad5b98e?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "kesar-phirni",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Kesar badam phirni",
+        "hi": "केसर बादाम फिरनी",
+        "mr": "केशर बदाम फिरणी"
+      },
+      "description": {
+        "en": "Chilled ground-rice pudding with saffron, almonds and pistachio.",
+        "hi": "केसर, बादाम और पिस्ते वाली ठंडी चावल की फिरनी।",
+        "mr": "केशर, बदाम आणि पिस्त्यासह थंडगार तांदळाची फिरणी."
+      },
+      "price": 165,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1551024506-0ccc9d954a17?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "matka-kulfi",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Matka malai kulfi",
+        "hi": "मटका मलाई कुल्फी",
+        "mr": "मटका मलाई कुल्फी"
+      },
+      "description": {
+        "en": "Slow-reduced milk kulfi with pistachio and a hint of cardamom.",
+        "hi": "पिस्ते और इलायची के स्वाद वाली गाढ़े दूध की कुल्फी।",
+        "mr": "पिस्ता आणि वेलचीच्या स्वादाची घट्ट दुधाची कुल्फी."
+      },
+      "price": 175,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=82"
+    }
+  ]
+}

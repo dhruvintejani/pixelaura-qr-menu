@@ -1,0 +1,363 @@
+{
+  "slug": "cafe-aroma",
+  "name": "Café Aroma",
+  "descriptor": "Coffee, comfort & little moments",
+  "tagline": "Slow mornings. Good coffee. Better company.",
+  "city": "Ahmedabad, Gujarat",
+  "address": "Sample location · Bodakdev, Ahmedabad",
+  "email": "hello@cafe-aroma.example",
+  "logoText": "CA",
+  "theme": "cafe",
+  "sampleLabel": "Sample café",
+  "regionalLanguage": "gu",
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "coverImage": "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=85",
+  "languageNames": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "gu": "ગુજરાતી"
+  },
+  "categories": [
+    {
+      "id": "coffee",
+      "name": {
+        "en": "Coffee",
+        "hi": "कॉफी",
+        "gu": "કોફી"
+      },
+      "description": {
+        "en": "Crafted slowly, served just right.",
+        "hi": "धीरे से तैयार, बिल्कुल सही अंदाज़ में।",
+        "gu": "ધીમે તૈયાર કરેલી, સરસ રીતે પીરસેલી."
+      }
+    },
+    {
+      "id": "tea",
+      "name": {
+        "en": "Tea & more",
+        "hi": "चाय और अन्य",
+        "gu": "ચા અને અન્ય"
+      },
+      "description": {
+        "en": "A comforting cup for every kind of day.",
+        "hi": "हर दिन के लिए सुकून भरा प्याला।",
+        "gu": "દરેક દિવસ માટે આરામદાયક કપ."
+      }
+    },
+    {
+      "id": "snacks",
+      "name": {
+        "en": "Small plates",
+        "hi": "हल्के नाश्ते",
+        "gu": "હળવો નાસ્તો"
+      },
+      "description": {
+        "en": "Something lovely to share.",
+        "hi": "साथ बाँटने के लिए कुछ स्वादिष्ट।",
+        "gu": "સાથે માણવા માટે કંઈક સ્વાદિષ્ટ."
+      }
+    },
+    {
+      "id": "sandwiches",
+      "name": {
+        "en": "Sandwiches",
+        "hi": "सैंडविच",
+        "gu": "સેન્ડવિચ"
+      },
+      "description": {
+        "en": "Freshly made, generously filled.",
+        "hi": "ताज़ा बने, भरपूर स्वाद के साथ।",
+        "gu": "તાજા બનાવેલા, ભરપૂર સ્વાદ સાથે."
+      }
+    },
+    {
+      "id": "desserts",
+      "name": {
+        "en": "Desserts",
+        "hi": "मिठाइयाँ",
+        "gu": "મીઠાઈ"
+      },
+      "description": {
+        "en": "A sweet ending is always a good idea.",
+        "hi": "मीठा अंत हमेशा अच्छा होता है।",
+        "gu": "મીઠો અંત હંમેશા સારો વિચાર છે."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "espresso",
+      "categoryId": "coffee",
+      "name": {
+        "en": "Double espresso",
+        "hi": "डबल एस्प्रेसो",
+        "gu": "ડબલ એસ્પ્રેસો"
+      },
+      "description": {
+        "en": "A rich, full-bodied shot with a smooth crema.",
+        "hi": "गाढ़ा और भरपूर स्वाद, ऊपर मुलायम क्रेमा के साथ।",
+        "gu": "ઘાટો અને ભરપૂર સ્વાદ, ઉપર નરમ ક્રેમા સાથે."
+      },
+      "price": 140,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e6e?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "cappuccino",
+      "categoryId": "coffee",
+      "name": {
+        "en": "Classic cappuccino",
+        "hi": "क्लासिक कैपुचीनो",
+        "gu": "ક્લાસિક કેપુચીનો"
+      },
+      "description": {
+        "en": "Espresso, steamed milk and a soft cloud of foam.",
+        "hi": "एस्प्रेसो, स्टीम्ड दूध और झाग की हल्की परत।",
+        "gu": "એસ્પ્રેસો, ગરમ દૂધ અને ફીણનું નરમ આવરણ."
+      },
+      "price": 190,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "caramel-latte",
+      "categoryId": "coffee",
+      "name": {
+        "en": "Salted caramel latte",
+        "hi": "सॉल्टेड कैरामेल लाटे",
+        "gu": "સોલ્ટેડ કેરામેલ લાટે"
+      },
+      "description": {
+        "en": "Velvety milk, espresso and house salted caramel.",
+        "hi": "मुलायम दूध, एस्प्रेसो और घर का बना सॉल्टेड कैरामेल।",
+        "gu": "નરમ દૂધ, એસ્પ્રેસો અને ખાસ સોલ્ટેડ કેરામેલ."
+      },
+      "price": 230,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "masala-chai",
+      "categoryId": "tea",
+      "name": {
+        "en": "House masala chai",
+        "hi": "घर की मसाला चाय",
+        "gu": "ઘરની મસાલા ચા"
+      },
+      "description": {
+        "en": "Slow-brewed Assam tea with ginger and warming spices.",
+        "hi": "अदरक और खुशबूदार मसालों के साथ धीमी आँच पर बनी असम चाय।",
+        "gu": "આદુ અને સુગંધિત મસાલા સાથે ધીમે ઉકાળેલી આસામ ચા."
+      },
+      "price": 110,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "iced-peach-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Iced peach tea",
+        "hi": "आइस्ड पीच टी",
+        "gu": "આઇસ્ડ પીચ ટી"
+      },
+      "description": {
+        "en": "Bright black tea, peach and a refreshing citrus finish.",
+        "hi": "ताज़गी भरी ब्लैक टी, पीच और हल्का सिट्रस स्वाद।",
+        "gu": "તાજગીભરી બ્લેક ટી, પીચ અને હળવો સાઇટ્રસ સ્વાદ."
+      },
+      "price": 170,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "hot-chocolate",
+      "categoryId": "tea",
+      "name": {
+        "en": "Belgian hot chocolate",
+        "hi": "बेल्जियन हॉट चॉकलेट",
+        "gu": "બેલ્જિયન હોટ ચોકલેટ"
+      },
+      "description": {
+        "en": "Silky, slow-melted chocolate finished with steamed milk.",
+        "hi": "गाढ़ी, मुलायम चॉकलेट में स्टीम्ड दूध का स्वाद।",
+        "gu": "મખમલી ચોકલેટમાં ગરમ દૂધનો સરસ સ્વાદ."
+      },
+      "price": 210,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1542990253-0b8be7c9c6c8?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "truffle-fries",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Truffle parmesan fries",
+        "hi": "ट्रफल परमेज़ान फ्राइज़",
+        "gu": "ટ્રફલ પરમેઝાન ફ્રાઇઝ"
+      },
+      "description": {
+        "en": "Crisp golden fries, parmesan and a hint of truffle.",
+        "hi": "कुरकुरे फ्राइज़, परमेज़ान चीज़ और ट्रफल की हल्की खुशबू।",
+        "gu": "કરકરા ફ્રાઇઝ, પરમેઝાન ચીઝ અને ટ્રફલની હળવી સુગંધ."
+      },
+      "price": 240,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "garlic-bread",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Herb garlic toast",
+        "hi": "हर्ब गार्लिक टोस्ट",
+        "gu": "હર્બ ગાર્લિક ટોસ્ટ"
+      },
+      "description": {
+        "en": "Toasted sourdough with roasted garlic and garden herbs.",
+        "hi": "रोस्टेड लहसुन और हर्ब्स के साथ टोस्ट की हुई सोरडो ब्रेड।",
+        "gu": "રોસ્ટેડ લસણ અને હર્બ્સ સાથે ટોસ્ટ કરેલી સોરડોફ બ્રેડ."
+      },
+      "price": 185,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "nachos",
+      "categoryId": "snacks",
+      "name": {
+        "en": "Loaded garden nachos",
+        "hi": "लोडेड गार्डन नाचोज़",
+        "gu": "લોડેડ ગાર્ડન નાચોઝ"
+      },
+      "description": {
+        "en": "Corn chips, salsa, jalapeño, cheese and fresh herbs.",
+        "hi": "कॉर्न चिप्स, साल्सा, जैलापेनो, चीज़ और ताज़ी हर्ब्स।",
+        "gu": "કોર્ન ચિપ્સ, સાલસા, જલાપેનો, ચીઝ અને તાજી હર્બ્સ."
+      },
+      "price": 260,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "pesto-paneer",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Pesto paneer melt",
+        "hi": "पेस्टो पनीर मेल्ट",
+        "gu": "પેસ્ટો પનીર મેલ્ટ"
+      },
+      "description": {
+        "en": "Grilled paneer, basil pesto, tomato and melted cheese.",
+        "hi": "ग्रिल्ड पनीर, बेसिल पेस्टो, टमाटर और पिघला हुआ चीज़।",
+        "gu": "ગ્રીલ્ડ પનીર, બેસિલ પેસ્ટો, ટામેટાં અને ઓગળેલું ચીઝ."
+      },
+      "price": 290,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "grilled-cheese",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Three-cheese toastie",
+        "hi": "थ्री-चीज़ टोस्ट",
+        "gu": "થ્રી-ચીઝ ટોસ્ટી"
+      },
+      "description": {
+        "en": "A golden sourdough toastie with three melted cheeses.",
+        "hi": "तीन तरह के पिघले चीज़ से भरा सुनहरा सोरडो टोस्ट।",
+        "gu": "ત્રણ પ્રકારના ઓગળેલા ચીઝ સાથેનો સોનેરી સોરડોફ ટોસ્ટ."
+      },
+      "price": 270,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1522120573867-e574959f84c8?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "garden-club",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Garden club sandwich",
+        "hi": "गार्डन क्लब सैंडविच",
+        "gu": "ગાર્ડન ક્લબ સેન્ડવિચ"
+      },
+      "description": {
+        "en": "Cucumber, tomato, lettuce, herbed cream cheese and crisp greens.",
+        "hi": "खीरा, टमाटर, लेट्यूस, हर्ब क्रीम चीज़ और कुरकुरी सब्ज़ियाँ।",
+        "gu": "કાકડી, ટામેટાં, લેટ્યુસ, હર્બ ક્રીમ ચીઝ અને તાજાં શાકભાજી."
+      },
+      "price": 250,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "lotus-cheesecake",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Lotus biscoff cheesecake",
+        "hi": "लोटस बिस्कॉफ चीज़केक",
+        "gu": "લોટસ બિસ્કોફ ચીઝકેક"
+      },
+      "description": {
+        "en": "Creamy baked cheesecake with a caramel biscuit crumble.",
+        "hi": "क्रीमी बेक्ड चीज़केक, कैरामेल बिस्किट क्रम्बल के साथ।",
+        "gu": "ક્રીમી બેકડ ચીઝકેક, કેરામેલ બિસ્કિટ ક્રમ્બલ સાથે."
+      },
+      "price": 260,
+      "type": "veg",
+      "bestseller": true,
+      "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "dark-brownie",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Warm dark chocolate brownie",
+        "hi": "गरम डार्क चॉकलेट ब्राउनी",
+        "gu": "ગરમ ડાર્ક ચોકલેટ બ્રાઉની"
+      },
+      "description": {
+        "en": "Deep chocolate brownie with a soft centre and crisp top.",
+        "hi": "गहरे चॉकलेट स्वाद वाली ब्राउनी, नरम अंदरूनी हिस्से के साथ।",
+        "gu": "ઘાટા ચોકલેટ સ્વાદની બ્રાઉની, અંદરથી નરમ."
+      },
+      "price": 210,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e304c5e?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "tiramisu",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Classic tiramisu cup",
+        "hi": "क्लासिक तिरामिसू कप",
+        "gu": "ક્લાસિક તિરામિસુ કપ"
+      },
+      "description": {
+        "en": "Coffee-soaked sponge, mascarpone cream and cocoa dust.",
+        "hi": "कॉफी में भीगा स्पॉन्ज, मस्करपोन क्रीम और कोको पाउडर।",
+        "gu": "કોફીમાં ભીંજવેલું સ્પોન્જ, મસ્કરપોન ક્રીમ અને કોકો."
+      },
+      "price": 280,
+      "type": "veg",
+      "bestseller": false,
+      "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=82"
+    }
+  ]
+}
