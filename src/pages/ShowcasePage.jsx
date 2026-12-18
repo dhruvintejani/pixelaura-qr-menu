@@ -43,7 +43,7 @@ export default function ShowcasePage() {
           {samples.map((restaurant, index) => (
             <a href={`/${restaurant.slug}`} className={`sample-card sample-card--${restaurant.theme}`} key={restaurant.slug}>
               <div className="sample-card__image">
-                <FoodImage src={restaurant.coverImage} alt={restaurant.name} />
+                <FoodImage src={restaurant.coverImage} alt={restaurant.name} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) 42vw, 620px" />
                 <span className="sample-card__number">0{index + 1}</span>
                 <span className="sample-card__open"><ArrowUpRight size={19} /></span>
               </div>
@@ -53,7 +53,7 @@ export default function ShowcasePage() {
                   <BrandMark restaurant={restaurant} compact />
                 </div>
                 <p>{restaurant.tagline}</p>
-                <div className="sample-card__meta"><span>{restaurant.languages.map((lang) => restaurant.languageNames[lang]).join(" · ")}</span><span>Explore menu <ArrowUpRight size={13} /></span></div>
+                <div className="sample-card__meta"><span>{restaurant.items.length} dishes · {restaurant.languages.map((lang) => restaurant.languageNames[lang]).join(" · ")}</span><span>Explore menu <ArrowUpRight size={13} /></span></div>
               </div>
             </a>
           ))}
