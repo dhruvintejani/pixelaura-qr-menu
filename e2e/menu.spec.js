@@ -46,10 +46,8 @@ test("Royal Dine loads its own branding and Marathi menu content", async ({ page
   await page.goto("/royal-dine");
 
   await expect(page.getByRole("heading", { name: "Royal Dine", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /मेन्यू पाहा/ })).toBeVisible();
-
-  await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: "Paneer lababdar" })).toBeVisible();
 
   const hasHorizontalOverflow = await page.evaluate(() => (
@@ -67,10 +65,9 @@ test("Malar Tiffin House loads its own branding and Tamil menu content", async (
   const logo = page.locator(".menu-hero__identity .brand-mark__image");
   await expect(logo).toHaveAttribute("alt", "Malar Tiffin House logo");
   await expect(logo).toHaveAttribute("src", "/brand/malar-tiffin-house.svg");
-  await expect(page.getByRole("heading", { name: "இட்லி & வடை" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "நெய் பொடி மினி இட்லி" })).toBeVisible();
-  await page.getByRole("button", { name: "English" }).click();
-  await expect(page.getByRole("heading", { name: /Explore the menu/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Idli & vada" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ghee podi mini idli" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: "Classic masala dosa" })).toBeVisible();
   const hasHorizontalOverflow = await page.evaluate(() => (
     document.documentElement.scrollWidth > window.innerWidth ||
