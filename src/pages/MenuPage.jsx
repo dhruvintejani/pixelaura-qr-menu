@@ -69,6 +69,7 @@ export default function MenuPage({ restaurant }) {
         <div className="menu-hero__veil" />
         <div className="menu-hero__content content-width">
           <div className="menu-hero__topline">
+            <div className="menu-hero__identity"><BrandMark restaurant /><span>TABLE MENU</span></div>
             <span className="sample-pill">{restaurant.sampleLabel || "Sample menu"}</span>
           </div>
           <div className="menu-hero__main">
