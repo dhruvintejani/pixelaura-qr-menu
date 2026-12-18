@@ -208,7 +208,7 @@ export default function MenuPage({ restaurant }) {
         </div>
 
         {filteredCategories.length ? (
-          <div className="menu-sections">
+          <div className="menu-sections" key={`${language}-${dietaryFilter}`}>
             {filteredCategories.map(({ category, items }, index) => (
               <section
                 className="menu-category"
