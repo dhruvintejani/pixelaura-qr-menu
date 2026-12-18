@@ -49,7 +49,7 @@ test("both sample restaurants include logo artwork and a complete menu", async (
   const expectedCounts = { "cafe-aroma": 20, "royal-dine": 21 };
   for (const menu of menus) {
     assert.ok(menu.items.length >= expectedCounts[menu.slug], `${menu.slug} needs its full sample menu`);
-    assert.match(menu.logoImage, /^\\/brand\\/.+\\.svg$/);
+    assert.ok(menu.logoImage.startsWith("/brand/") && menu.logoImage.endsWith(".svg"));
     const logoPath = new URL(`../public${menu.logoImage}`, import.meta.url);
     const logoSvg = await readFile(logoPath, "utf8");
     assert.match(logoSvg, /<svg[ >]/);
