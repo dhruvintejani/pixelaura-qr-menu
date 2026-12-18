@@ -69,7 +69,7 @@ export default function MenuPage({ restaurant }) {
         <div className="menu-hero__veil" />
         <div className="menu-hero__content content-width">
           <div className="menu-hero__topline">
-            <div className="menu-hero__identity"><BrandMark restaurant /><span>TABLE MENU</span></div>
+            <div className="menu-hero__identity"><BrandMark restaurant={restaurant} /><span>TABLE MENU</span></div>
             {restaurant.sampleLabel && <span className="sample-pill">{restaurant.sampleLabel}</span>}
           </div>
           <div className="menu-hero__main">
@@ -157,7 +157,7 @@ export default function MenuPage({ restaurant }) {
 
       <footer className="menu-footer">
         <div className="content-width menu-footer__inner">
-          <div className="menu-footer__brand"><BrandMark restaurant compact /><div><strong>{restaurant.name}</strong><span>{restaurant.address}</span></div></div>
+          <div className="menu-footer__brand"><BrandMark restaurant={restaurant} compact /><div><strong>{restaurant.name}</strong><span>{restaurant.address}</span></div></div>
           <div className="menu-footer__contact">
             {restaurant.email && <a href={`mailto:${restaurant.email}`}><AtSign size={15} />{restaurant.email}</a>}
             <button type="button" onClick={openQr}><QrCode size={15} />{copy.menu.viewTableQr}</button>
