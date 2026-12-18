@@ -53,14 +53,49 @@ test("Royal Dine loads its own branding and Marathi menu content", async ({ page
 
 test("restaurant QR opens, renders and downloads as a PNG", async ({ page }) => {
   await page.goto("/cafe-aroma");
-  await page.getByRole("button", { name: /Table QR/ }).click();
+  await page.getByRole("button", { name: /ટેબલ QR/ }).click();
 
-  const dialog = page.getByRole("dialog", { name: "Your menu QR" });
+  const dialog = page.getByRole("dialog", { name: "તમારું મેનૂ QR" });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("img")).toHaveAttribute("src", /^data:image\/png/);
 
   const downloadPromise = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "Download QR PNG" }).click();
+  await dialog.getByRole("button", { name: /QR PNG ડાઉનલોડ કરો/ }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("cafe-aroma-menu-qr.png");
+});
+
+test("QR modal translates with the menu language and traps keyboard focus", async ({ page }) => {
+  await page.goto("/cafe-aroma");
+  await page.getByRole("button", { name: "हिन्दी" }).click();
+  const trigger = page.getByRole("button", { name: "टेबल QR" });
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "आपका मेन्यू QR" });
+  await expect(dialog).toBeVisible();
+  const closeButton = dialog.getByRole("button", { name: /Close/ });
+  const copyButton = dialog.getByRole("button", { name: "स्थायी मेन्यू लिंक कॉपी करें" });
+  await expect(dialog.getByRole("button", { name: "QR PNG डाउनलोड करें" })).toBeEnabled();
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(copyButton).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("table-card QR is generated as a separate downloadable PNG", async ({ page }) => {
+  await page.goto("/royal-dine");
+  await page.getByRole("button", { name: /टेबल QR/ }).click();
+
+  const dialog = page.getByRole("dialog", { name: "તમારું મેનૂ QR" });
+  await expect(dialog).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "ટેબલ કાર્ડ PNG" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("royal-dine-qr-table-card.png");
 });
