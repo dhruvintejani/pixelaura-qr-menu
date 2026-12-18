@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Marathi", sans-serif;
+  font-family: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Marathi", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gurmukhi", sans-serif;
   color: #202920;
   background: #f4f2ec;
   font-synthesis: none;
@@ -20,7 +20,7 @@
   --accent-contrast: #f7f5ec;
   --gold: #b89358;
   --display: "DM Serif Display", Georgia, serif;
-  --sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Marathi", sans-serif;
+  --sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Marathi", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gurmukhi", sans-serif;
 }
 
 * { box-sizing: border-box; }
