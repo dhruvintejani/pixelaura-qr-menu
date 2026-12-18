@@ -13,6 +13,9 @@ for (const viewport of viewports) {
 
     await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
     await expect(page.getByRole("img", { name: "Café Aroma logo" })).toBeVisible();
+    const responsiveImage = page.locator(".menu-item__photo img").first();
+    await expect(responsiveImage).toHaveAttribute("srcset", /320w/);
+    await expect(responsiveImage).toHaveAttribute("sizes", /112px/);
     await expect(page.getByRole("heading", { name: /મેનૂ જુઓ/ })).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(() => (
@@ -111,4 +114,16 @@ test("unavailable menu items are clearly marked without removing their prices", 
   await expect(item).toBeVisible();
   await expect(item.getByText("Currently unavailable")).toBeVisible();
   await expect(item.locator(".menu-item__price")).toContainText("₹185");
+});
+
+test("sample selector shows complete menu sizes and restaurant identity", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Choose your table." })).toBeVisible();
+
+  const cafeCard = page.locator(".sample-card").filter({ hasText: "Café Aroma" });
+  const royalCard = page.locator(".sample-card").filter({ hasText: "Royal Dine" });
+  await expect(cafeCard).toContainText("20 dishes");
+  await expect(royalCard).toContainText("21 dishes");
+  await expect(cafeCard.getByRole("img", { name: "Café Aroma logo" })).toBeVisible();
+  await expect(royalCard.getByRole("img", { name: "Royal Dine logo" })).toBeVisible();
 });
