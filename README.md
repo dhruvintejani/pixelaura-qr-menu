@@ -43,7 +43,7 @@ This is a read-only digital menu. It intentionally has no cart, online ordering,
 
 ## Images and fonts
 
-Food photography is served from Unsplash image URLs with responsive-size query parameters and lazy loading on menu items. Regional text uses Noto Sans Devanagari, Gujarati and Marathi with system fallbacks. Replace sample imagery and contact details with restaurant-approved assets before a commercial handover.
+Food photography is served from Unsplash image URLs with responsive-size query parameters and lazy loading on menu items. Regional text uses Noto Sans fonts for Devanagari, Gujarati, Marathi, Tamil, Telugu, Kannada, Malayalam, Bengali and Gurmukhi (Punjabi), with system fallbacks. English and Hindi are required; choose one regional code from `gu`, `mr`, `ta`, `te`, `kn`, `ml`, `bn` or `pa` in each restaurant JSON file. Store every category and item translation in that JSON; the interface never runs automatic translation. Replace sample imagery and contact details with restaurant-approved assets before a commercial handover.
 
 ## Deployment
 
