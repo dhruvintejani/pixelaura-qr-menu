@@ -215,8 +215,10 @@ test("sample selector shows complete menu sizes and restaurant identity", async 
   await expect(tiffinCard.locator(".brand-mark__image")).toHaveAttribute("alt", "Malar Tiffin House logo");
 });
 
-test("sample menu navigation is client-side and supports browser history", async ({ page }) => {
+test("sample menu navigation is client-side, starts at the first dish on mobile and supports browser history", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.locator("#sample-menus").scrollIntoViewIfNeeded();
   const initialNavigationCount = await page.evaluate(() => performance.getEntriesByType("navigation").length);
 
   const cafeCard = page.locator(".sample-card").filter({ hasText: "Café Aroma" });
@@ -224,6 +226,9 @@ test("sample menu navigation is client-side and supports browser history", async
   await cafeCard.click();
   await expect(page).toHaveURL(/\/cafe-aroma$/);
   await expect(page.getByRole("heading", { name: "Café Aroma", exact: true })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect.poll(() => page.locator(".menu-item").first().evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(844);
+  await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => page.evaluate(() => performance.getEntriesByType("navigation").length)).toBe(initialNavigationCount);
 
   await page.locator(".back-to-samples").click();
