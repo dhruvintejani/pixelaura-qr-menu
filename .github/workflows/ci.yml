@@ -21,9 +21,13 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
       - name: Validate restaurant data
         run: npm test
       - name: Lint source
         run: npm run lint
+      - name: Test mobile, tablet and desktop flows
+        run: npm run test:e2e
       - name: Create production build
         run: npm run build
