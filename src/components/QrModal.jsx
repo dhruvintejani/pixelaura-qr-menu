@@ -24,6 +24,32 @@ function roundedRect(context, x, y, width, height, radius) {
   context.closePath();
 }
 
+const menuFonts = {
+  en: "DM Sans",
+  hi: "Noto Sans Devanagari",
+  gu: "Noto Sans Gujarati",
+  mr: "Noto Sans Devanagari",
+  ta: "Noto Sans Tamil",
+  te: "Noto Sans Telugu",
+  kn: "Noto Sans Kannada",
+  ml: "Noto Sans Malayalam",
+  bn: "Noto Sans Bengali",
+  pa: "Noto Sans Gurmukhi",
+};
+
+const printFontFamilies = {
+  en: "DM+Sans",
+  hi: "Noto+Sans+Devanagari",
+  gu: "Noto+Sans+Gujarati",
+  mr: "Noto+Sans+Devanagari",
+  ta: "Noto+Sans+Tamil",
+  te: "Noto+Sans+Telugu",
+  kn: "Noto+Sans+Kannada",
+  ml: "Noto+Sans+Malayalam",
+  bn: "Noto+Sans+Bengali",
+  pa: "Noto+Sans+Gurmukhi",
+};
+
 export default function QrModal({ restaurant, language = "en", onClose }) {
   const [qrData, setQrData] = useState("");
   const [error, setError] = useState("");
@@ -106,6 +132,11 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
       canvas.height = 1350;
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Canvas is unavailable");
+      const menuFont = menuFonts[language] || menuFonts.en;
+      if (document.fonts?.load) {
+        await document.fonts.load(`500 30px "${menuFont}"`).catch(() => []);
+        await document.fonts.load("600 25px Manrope").catch(() => []);
+      }
 
       const background = context.createLinearGradient(0, 0, 1080, 1350);
       background.addColorStop(0, restaurant.theme === "royal" ? "#2a1519" : "#253d34");
@@ -121,17 +152,8 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
       context.textAlign = "center";
       context.fillStyle = "#e4d3b1";
       context.font = "600 25px Manrope, Arial, sans-serif";
-      context.letterSpacing = "7px";
-      context.fillText(copy.cardEyebrow, 540, 145, 920);
-
-      context.fillStyle = "#fffaf0";
-      context.font = "600 78px Georgia, serif";
-      context.letterSpacing = "0px";
-      context.fillText(restaurant.name, 540, 268, 900);
-
-      context.fillStyle = "#e4d3b1";
-      context.font = "400 30px Arial, sans-serif";
-      context.fillText(copy.cardScan, 540, 340, 920);
+      context.letterSpacing = "6px";
+      context.fillText(copy.cardEyebrow, 540, 120, 920);
 
       const qrImage = new Image();
       qrImage.src = qrData;
@@ -140,17 +162,37 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
         qrImage.onerror = reject;
       });
 
-      context.fillStyle = "#ffffff";
-      roundedRect(context, 180, 405, 720, 720, 28);
-      context.fill();
-      context.drawImage(qrImage, 210, 435, 660, 660);
+      let logoImage = null;
+      if (restaurant.logoImage) {
+        logoImage = await new Promise((resolve) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => resolve(null);
+          image.src = restaurant.logoImage;
+        });
+      }
+      if (logoImage) context.drawImage(logoImage, 502, 158, 76, 76);
 
       context.fillStyle = "#fffaf0";
-      context.font = "500 31px Arial, sans-serif";
-      context.fillText(copy.camera, 540, 1200, 920);
+      context.font = "600 78px Georgia, serif";
+      context.letterSpacing = "0px";
+      context.fillText(restaurant.name, 540, 290, 900);
+
       context.fillStyle = "#e4d3b1";
-      context.font = "500 23px Arial, sans-serif";
-      context.fillText(copy.cardFooter, 540, 1255, 960);
+      context.font = `500 30px "${menuFont}", sans-serif`;
+      context.fillText(copy.cardScan, 540, 352, 920);
+
+      context.fillStyle = "#ffffff";
+      roundedRect(context, 180, 395, 720, 720, 28);
+      context.fill();
+      context.drawImage(qrImage, 210, 425, 660, 660);
+
+      context.fillStyle = "#fffaf0";
+      context.font = `500 31px "${menuFont}", sans-serif`;
+      context.fillText(copy.camera, 540, 1190, 920);
+      context.fillStyle = "#e4d3b1";
+      context.font = "500 23px Manrope, Arial, sans-serif";
+      context.fillText(copy.cardFooter, 540, 1250, 960);
 
       downloadDataUrl(canvas.toDataURL("image/png"), `${restaurant.slug}-qr-table-card.png`);
     } catch {
@@ -172,18 +214,21 @@ export default function QrModal({ restaurant, language = "en", onClose }) {
     const eyebrow = escapeHtml(copy.cardEyebrow);
     const scan = escapeHtml(copy.cardScan);
     const footer = escapeHtml(copy.cardFooter);
+    const logo = escapeHtml(restaurant.logoImage || "");
+    const printFont = printFontFamilies[language] || printFontFamilies.en;
     popup.document.open();
     popup.document.write(`<!doctype html><html lang="${escapeHtml(language)}"><head><title>${name} · ${escapeHtml(copy.title)}</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${printFont}:wght@400;500;600;700&display=swap" />
       <style>
-        *{box-sizing:border-box}body{margin:0;background:#f3f0e8;font-family:Arial,sans-serif;color:#fff}
+        *{box-sizing:border-box}body{margin:0;background:#f3f0e8;font-family:"${menuFonts[language] || menuFonts.en}",Arial,sans-serif;color:#fff}
         .card{width:100%;min-height:100vh;padding:34px;background:${restaurant.theme === "royal" ? "#321b20" : "#294238"};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
         .frame{border:1px solid #c9aa78;width:100%;min-height:calc(100vh - 68px);padding:38px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-        .eyebrow{font-size:10px;letter-spacing:3px;color:#d7c29e;margin-bottom:30px}.name{font:42px Georgia,serif;margin:0 0 12px}.desc{font-size:14px;color:#d7c29e;margin:0 0 32px}
-        img{width:min(76vw,350px);height:auto;background:white;padding:12px;border-radius:8px}.scan{font-size:12px;letter-spacing:2px;margin:28px 0 0}
-        .footer{font-size:9px;letter-spacing:1.5px;color:#d7c29e;margin-top:34px}
-        @page{size:4in 6in;margin:0}@media print{html,body{width:4in;height:6in}.card{width:4in;height:6in;min-height:6in;padding:12px}.frame{min-height:calc(6in - 24px);padding:20px 10px}.name{font-size:30px}img{width:2.55in;padding:8px}}
-      </style></head><body><main class="card"><section class="frame"><div class="eyebrow">${eyebrow}</div><h1 class="name">${name}</h1><p class="desc">${descriptor}</p><img src="${qrData}" alt="QR code for the menu" /><p class="scan">${scan}</p><div class="footer">${footer}</div></section></main>
+        .eyebrow{font-size:10px;letter-spacing:3px;color:#d7c29e;margin-bottom:16px}.name{font:42px Georgia,serif;margin:0 0 10px}.desc{font-size:14px;color:#d7c29e;margin:0 0 20px}
+        .logo{width:58px;height:58px;object-fit:contain;margin:0 auto 10px}.qr{width:min(76vw,350px);height:auto;background:white;padding:12px;border-radius:8px}.scan{font-size:12px;letter-spacing:1.5px;margin:22px 0 0}
+        .footer{font-size:9px;letter-spacing:1.2px;color:#d7c29e;margin-top:24px}
+        @page{size:4in 6in;margin:0}@media print{html,body{width:4in;height:6in}.card{width:4in;height:6in;min-height:6in;padding:12px}.frame{min-height:calc(6in - 24px);padding:16px 10px}.name{font-size:30px}.logo{width:42px;height:42px}.qr{width:2.45in;padding:8px}.eyebrow{margin-bottom:12px}.scan{margin-top:15px}.footer{margin-top:16px}}
+      </style></head><body><main class="card"><section class="frame"><div class="eyebrow">${eyebrow}</div>${logo ? `<img class="logo" src="${logo}" alt="${name} logo" />` : ""}<h1 class="name">${name}</h1><p class="desc">${descriptor}</p><img class="qr" src="${qrData}" alt="QR code for the menu" /><p class="scan">${scan}</p><div class="footer">${footer}</div></section></main>
       <script>window.onload=()=>setTimeout(()=>window.print(),350);</script></body></html>`);
     popup.document.close();
   };
