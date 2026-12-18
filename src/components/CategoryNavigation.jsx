@@ -3,7 +3,7 @@ import { ArrowDown } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function CategoryNavigation({
-  categories, language, languages, languageNames, onLanguageChange, activeCategory, onCategoryClick, onQrClick, labels,
+  categories, language, languages, languageNames, onLanguageChange, activeCategory, onCategoryClick, onQrClick, labels, allLabel,
 }) {
   const trackRef = useRef(null);
 
