@@ -92,10 +92,10 @@ test("table-card QR is generated as a separate downloadable PNG", async ({ page 
   await page.goto("/royal-dine");
   await page.getByRole("button", { name: /टेबल QR/ }).click();
 
-  const dialog = page.getByRole("dialog", { name: "તમારું મેનૂ QR" });
+  const dialog = page.getByRole("dialog", { name: "तुमचा मेन्यू QR" });
   await expect(dialog).toBeVisible();
   const downloadPromise = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "ટેબલ કાર્ડ PNG" }).click();
+  await dialog.getByRole("button", { name: "टेबल कार्ड PNG" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("royal-dine-qr-table-card.png");
 });
