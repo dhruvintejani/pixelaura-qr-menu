@@ -140,7 +140,7 @@ export default function MenuPage({ restaurant }) {
                     {items.map((item) => <MenuItemCard item={item} language={language} key={item.id} />)}
                   </div>
                 ) : (
-                  <p className="empty-category">Our team is refreshing this section. Please check back shortly.</p>
+                  <p className="empty-category">{copy.menu.emptyCategory}</p>
                 )}
               </section>
             );
